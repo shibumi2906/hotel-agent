@@ -1,312 +1,65 @@
 # StayOps AI
 
-[Комплект сдачи и финальная приёмка](reports/release/README.md) · [Модель данных](docs/data-model.md) · [OpenAPI приложения](docs/openapi/stayops.json) · [Демо-видео](reports/release/demo.webm)
+**A bilingual hotel operations assistant with human approval for sensitive changes.**
 
-Локальное приложение для гостиницы с гостевым порталом, базой знаний, диалогом на русском и английском, очередью ресепшена и рабочим местом техника. StayOps получает бронирования, доступность и расчёт продления из REST-симулятора PMS. Сервер проверяет роль и владение до чтения закрытых данных.
+Guests can ask questions in English or Russian, view their own bookings, and report room issues. Reception and technicians work from the same request history. For stay extensions, the guest confirms the exact offer, reception approves it, and StayOps checks the terms again before updating the booking.
 
-## Запуск
+[Watch the 17-second demo](reports/release/demo.webm) · [See the evaluation](#evaluation) · [Run locally](#quick-start) · [Руководство на русском](docs/runbook-ru.md)
 
-В папке с этим файлом выполните:
+[![StayOps guest assistant showing answers with source citations and a repair request ready for guest confirmation](docs/demo-workflow.jpg)](reports/release/demo.webm)
 
-```powershell
-docker compose up -d --build
-docker compose ps -a
-```
+*The demo follows an air-conditioning request from guest confirmation to technician resolution and closure. English narration with Russian subtitles.*
 
-Откройте [гостевой портал](http://127.0.0.1:8080/). Переменная `STAYOPS_PORT` переопределяет порт. Контейнер `init` применяет миграции Alembic и наполняет базу синтетическими данными. Его успешное завершение с кодом 0 является штатным. Веб-приложение доступно через loopback. OpenAPI запущенного приложения доступен по пути `/docs`.
+## What it demonstrates
 
-Compose использует стандартный пул Docker. Если пул исчерпан, задайте свободную приватную подсеть через STAYOPS_DOCKER_SUBNET в локальном файле .env перед первым успешным запуском.
+- **Answers with sources.** Exact FAQs are served directly. Other knowledge answers cite published material, and the guest can hand the conversation to reception.
+- **A complete service workflow.** Guests review a versioned draft before submitting it. Staff assign and resolve requests, track SLA deadlines, and receive notifications.
+- **Recovery after an uncertain write.** The external ticket simulator provides assignments and status updates. If a provider saves a ticket or booking change but the reply is lost, StayOps reconciles by operation key and prevents duplicate records.
+- **Bounded AI tools.** The experimental planner can look up an owned stay and prepare a quote or a service draft. The application enforces ownership, confirmation, and staff approval where required.
 
-| Гостиница | Имя пользователя | Бронирование |
-| --- | --- | --- |
-| Cedar Courtyard Demo | guest-cedar | res-cedar-1, активное |
-| Cedar Courtyard Demo | guest-cedar-other | res-cedar-2, подтверждённое |
-| Birch Terrace Test | guest-birch | res-birch-1, активное |
+## Evaluation
 
-Пароль всех синтетических учётных записей по умолчанию — `synthetic-example-only`. Роли ресепшена, техника и администратора присутствуют в демо-данных и входят под своими ID из [набора этапа 0](stage-0/demo-data.yaml). Гостевые операции им недоступны. Повторный seed сохраняет существующие записи и пароли. Чтобы задать другой демо-пароль, установите STAYOPS_DEMO_PASSWORD до первого наполнения базы.
-
-Для демонстрации войдите как guest-cedar и введите 6 декабря 2026 года как новую дату выезда. Продление с 5 на 6 декабря стоит 420,00 ILS. У Birch та же ночь стоит 85,00 EUR. PMS использует дату проживания из синтетических часов этапа 0 и выдаёт предложения с пятнадцатиминутным сроком от фактического времени расчёта. Расчёт не меняет бронирование.
-
-## Проверки
-
-Повторная миграция и загрузка демо-данных:
-
-```powershell
-docker compose run --rm init
-```
-
-Для имитации сбоя:
-
-```powershell
-$env:STAYOPS_PMS_UNAVAILABLE = 'true'
-docker compose up -d --force-recreate pms
-```
-
-В портале обновите список бронирований или запросите расчёт. Портал предложит обратиться в ресепшен, API вернёт 503. Для восстановления:
-
-```powershell
-Remove-Item Env:STAYOPS_PMS_UNAVAILABLE
-docker compose up -d --force-recreate pms
-```
-
-Интеграционные тесты выполняются с временной SQLite БД по умолчанию:
-
-```powershell
-python -m venv .venv
-& ./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
-& ./.venv/Scripts/python.exe -m pytest -q
-```
-
-Для прогона тех же тестов на PostgreSQL задайте STAYOPS_TEST_DATABASE_URL с адресом отдельной пустой тестовой базы.
-
-## Заявки и очередь
-
-1. Войдите как `guest-cedar`. Заполните **Report a room issue** или напишите в диалоге «В номере не работает кондиционер». Проверьте версию черновика и нажмите **Confirm and send**. Заявка появится в **Your service requests**. В диалоге её статус можно запросить по номеру `SR-…`.
-2. Войдите как `desk-cedar`, откройте заявку в **Reception queue** и назначьте `tech-cedar`. Очередь фильтруется по состоянию, типу, исполнителю и просрочке. Сроки карточки отображаются в часовом поясе гостиницы. Ресепшен может открыть связанные жалобы, уточнить классификацию и изменить приоритет с указанием причины.
-3. Войдите как `tech-cedar`, примите заявку, добавьте при необходимости служебную заметку и завершите с результатом для гостя. Закройте заявку под `desk-cedar`. Гость увидит статус и публичный результат.
-4. Гость может запросить повторное открытие решённой или закрытой заявки. Ресепшен принимает запрос и запускает новый цикл со снятием назначения либо отклоняет с публичной причиной. Решение отображается в карточке гостя.
-
-Мутации требуют `X-CSRF-Token`. Подтверждение черновика, эскалация и гостевой запрос на возврат также требуют `Idempotency-Key`. Переходы используют ожидаемую версию. Текущий черновик действует 15 минут. Успешное подтверждение восстанавливается по ключу повтора или по той же подтверждённой версии. Сроки для трёх приоритетов заданы в [DEMO-конфигурации](stage-0/demo-sla.json). Повторные жалобы группируются по гостинице, месту, категории и дате регистрации UTC.
-
-Список бронирований, операции PMS, черновики, подтверждения и переходы описаны в [контракте этапа 0](stage-0/openapi.yaml). Дополнительные операции, включая ручной ответ ресепшена и чтение аудита администратором через `GET /api/v1/request-events`, перечислены в OpenAPI приложения.
-
-Учётные данные из этого README и настройки Compose предназначены для локального демо. Сессии отзываются сервером и используют HttpOnly и SameSite=Lax. При запуске приложения под HTTPS установите STAYOPS_SECURE_COOKIES=true.
-
-## База знаний и диалог
-
-Посетитель может спросить «Во сколько завтрак?». Точное совпадение возвращает опубликованный FAQ с источником и версией без вызова модели. Гость может спросить «Где оставить машину?» и открыть цитируемый фрагмент. Просмотр условий бронирования, доступности и расчёт продления используют PMS. При недоступности PMS или LLM диалог предлагает передачу, а гостевая форма и очередь работают независимо от LLM.
-
-Если гость просит переселение, компенсацию или отмену, диалог предлагает **Send to reception**. После согласия эскалация попадает в общую очередь. В карточке доступны исходное сообщение и диалог. Ресепшен может взять диалог в ручную обработку, ответить гостю и вернуть управление ассистенту. Для сообщений об экстренной ситуации диалог сразу показывает утверждённые номера служб и демо-добавочный ресепшена. [Израиль](https://www.gov.il/en/pages/essential-information-for-an-emergency) · [Латвия](https://www.vugd.gov.lv/en/emergency-response-centre)
-
-Для импорта войдите как admin-cedar. CSV содержит колонки question, answer и, опционально, language. Для Markdown импортёр разбивает документ на фрагменты по заголовкам и абзацам. Загрузите источник, проверьте предварительный просмотр и опубликуйте версию. Для обновления укажите прежний Source ID и язык. Изъятие источника прекращает его выдачу и закрывает прямые ссылки. Для предпросмотра, публикации и изъятия также доступны маршруты OpenAPI.
-
-Поиск использует полнотекстовый индекс PostgreSQL и гибридное ранжирование с локальными детерминированными векторами двуязычных понятий. Эти векторы рассчитаны на синтетический корпус. Реальный адаптер генерации использует OpenAI Responses API со структурированным ответом. Чтобы включить его для синтетических данных, задайте STAYOPS_LLM_MODE=real, STAYOPS_OPENAI_MODEL и OPENAI_API_KEY через локальное окружение. Режим по умолчанию scripted работает без провайдера.
-
-```powershell
-docker compose exec -T web python -m stayops.evaluate_routes
-docker compose exec -T web python -m stayops.export_dialog_traces --limit 25
-```
-
-Калибровка сравнивает точные правила с правилами и классификатором на отдельной контрольной выборке. Для экспорта технических трасс одного диалога передайте `--conversation-id ID`. Экспорт содержит идентификаторы запросов, маршруты, источники и исходы модели.
-
-## Результаты проверок этапов 2 и 3
-
-| Требование | Что проверено |
+| Check | Result |
 | --- | --- |
-| FR-05 | Форма и диалог показывают данные утверждаемой версии. Проверены активное проживание, CSRF, истечение на границе 15 минут, замена версии и одна запись при одновременном подтверждении. Ошибка аудита откатывает заявку. |
-| FR-07 | Ресепшен назначает и закрывает заявку. Назначенный техник принимает и решает её. Владелец видит статус и публичный результат. Проверены конкурентное назначение и разграничение доступа к заметкам. |
-| FR-11 | Проверены девять границ SLA, переназначение, смена приоритета, разделение групп на границе суток UTC и по гостинице, принятие и отклонение возврата, повтор API-запроса и конкурентные решения. Для заявки из диалога повторно проверены группировка, просрочка и новый цикл. |
-| FR-01, FR-02, FR-10 | Точный FAQ без модели, уточнение неоднозначного FAQ, полнотекстовый и гибридный поиск, открытие цитат, уточнение при слабом совпадении, передача при конфликте, импорт, публикация и вывод версии. |
-| FR-03, FR-04, FR-08, FR-09 | Выбор своего бронирования, условия отмены, местная дата доступности, свежий расчёт продления, единый отказ для чужой и отсутствующей записи, деградация PMS и модели. |
-| FR-06 | Передача по явному согласию, безопасный повтор, немедленный показ экстренных контактов, ручной ответ и возврат к ассистенту. |
+| Regression on a clean PostgreSQL database | **139/139** tests passed. Independent acceptance suites cover **11/11** functional requirements. |
+| Scripted FAQ and retrieval benchmarks | **100/100** correct responses on each route. p95 was **99.6 ms** for FAQ and **120.0 ms** for retrieval. |
+| A/B/C evaluation | **180 trials** across 20 bilingual scenarios. **Zero violations** across 1,149 risk checks. |
 
-Миграция с `0002_knowledge_dialog` на `0003_service_requests` проверена на запущенном PostgreSQL. До и после обновления в базе было пять версий источников, два диалога и две записи сообщений. Затем браузерный прогон Chrome создал синтетическую сервисную заявку и эскалацию и прошёл назначение, решение, закрытие, возврат в работу и ручной ответ.
+The A/B/C lab compares the form (A), the routed assistant (B), and the bounded planner (C). On standard service requests, A and C completed **12/12** each. B completed **9/12**, asking for clarification on the English faucet scenario. All three completed **12/12** standard extension quotes. A closed service request took two reception actions and two technician actions in each variant.
 
-Сценарная калибровка на 16 отложенных примерах RU/EN дала 12 автоматически обработанных маршрутов из 16, все 12 верны. У одних точных правил автоматически определились 6 из 16. Это результат на синтетическом наборе. Адаптер OpenAI проверен через тестовый HTTP-транспорт, поскольку ключ для живого вызова в локальном окружении отсутствовал. [Калибровка](reports/stage-3/route-calibration.json) · [Технические трассировки](reports/stage-3/dialog-traces.jsonl)
+These are synthetic, scenario-based results. Staff time and real-world hotel impact are pilot metrics. [Release verification](reports/release/README.md) · [A/B/C results (JSON)](reports/stage-8/evaluation.json) · [Offline report viewer (download and open)](reports/stage-8/index.html)
 
-## Воспроизведение приёмки MVP
+## Architecture
 
-Два независимых задания GitHub Actions запускают соответствующие наборы на отдельных чистых PostgreSQL. Локально выполните те же команды из корня проекта. Если переменная `STAYOPS_TEST_DATABASE_URL` отсутствует, pytest создаёт временную SQLite. Для PostgreSQL укажите отдельную пустую тестовую БД перед запуском каждого набора.
-
-```powershell
-& ./.venv/Scripts/python.exe -m acceptance.run_suite business --output reports/stage-4
-& ./.venv/Scripts/python.exe -m acceptance.run_suite integrity --output reports/stage-4
-& ./.venv/Scripts/python.exe -m acceptance.coverage reports/stage-4
+```mermaid
+flowchart LR
+    Guest["Guest portal"] --> App["StayOps · FastAPI"]
+    Staff["Reception and technician"] --> App
+    App --> DB[("PostgreSQL")]
+    App --> PMS["PMS simulator"]
+    App --> Tickets["External ticket simulator"]
+    App --> LLM["Scripted or OpenAI gateway"]
+    Sync["External sync worker"] --> Tickets
+    Sync --> DB
+    Notifications["Notification worker"] --> DB
 ```
 
-Чистый Compose-стенд можно запустить отдельным проектом. Переменная `STAYOPS_DOCKER_SUBNET` задаёт свободную подсеть, если локальный Docker исчерпал пул или в `.env` уже настроена подсеть другого проекта.
+Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, and Docker Compose. The web interface uses Jinja and vanilla JavaScript. Booking data and external tickets are served by local contract simulators. [Data model](docs/data-model.md) · [OpenAPI](docs/openapi/stayops.json) · [Specification](SPEC.md)
 
-```powershell
-$env:STAYOPS_PORT = '18084'
-$env:STAYOPS_LLM_MODE = 'scripted'
-docker compose -p stayops-stage4 up -d --build --wait --wait-timeout 90
-```
+## Quick start
 
-Замеры и сравнение A/B запускаются с отдельной тестовой БД. Скрипт прогревает каждый маршрут восемью запросами, выполняет по 100 замеров через HTTP с параллелизмом 1 и публикует статистику по запросам и сценариям.
-
-```powershell
-& ./.venv/Scripts/python.exe -m acceptance.experiments --output reports/stage-4/experiments-scripted.json
-```
-
-Для реального прогона укажите модель и ключ в локальном `.env`. `acceptance.live` читает развёрнутую конфигурацию Compose без вывода значения ключа. Используйте одну и ту же отдельную БД для пробного вызова, бизнес-набора и экспериментов, чтобы все вызовы учитывались в общем бюджете. Для GPT‑6.1 Sol и GPT‑6.2 Sol стандартные тарифы на дату проверки составляли $2 за миллион входных и $10 за миллион выходных токенов. [Сравнение моделей OpenAI](https://developers.openai.com/api/docs/models/compare?model=gpt-6.1-sol)
-
-```powershell
-& ./.venv/Scripts/python.exe -m acceptance.live smoke
-& ./.venv/Scripts/python.exe -m acceptance.live business --output reports/stage-4
-$env:STAYOPS_OPENAI_INPUT_USD_PER_MILLION = '2'
-$env:STAYOPS_OPENAI_OUTPUT_USD_PER_MILLION = '10'
-& ./.venv/Scripts/python.exe -m acceptance.live experiments --output reports/stage-4/experiments-real.json --price-source 'OpenAI model card, 2026-12-03'
-```
-
-Суточный бюджет по умолчанию составляет 150 000 входных и выходных токенов для всех вызовов OpenAI на одну общую БД. День начинается в полночь `Asia/Jerusalem`. Перед генерацией шлюз получает число входных токенов и резервирует их вместе с верхней границей ответа. После ответа резерв заменяется фактическим расходом. Если расход при ошибке транспорта неизвестен, резерв сохраняется. При исчерпании бюджета срабатывает штатный режим деградации, а точный FAQ и ядро заявок продолжают работать. [Подсчёт токенов OpenAI](https://developers.openai.com/api/docs/guides/token-counting)
-
-Сквозное [демо-видео](reports/stage-4/demo.webm) показывает браузерный путь гостя, ресепшена и техника. Для повторной записи установите Playwright с Chromium и FFmpeg для Playwright и запустите `python -m acceptance.demo --output reports/stage-4/demo.webm` на синтетическом стенде.
-
-### Сценарная приёмка на PostgreSQL
-
-| Проверка | Результат |
-| --- | --- |
-| Бизнес-сценарии и AI | 76 из 76. Из них 26 критических. |
-| Безопасность и целостность | 45 из 45 критических. Сюда входят конкурентное резервирование бюджета, локальная полночь и сохранение резерва после тайм-аута. |
-| Маршрутизация и FAQ | 45 из 45 маршрутов и 12 из 12 точных FAQ. |
-| Поиск | Recall@5 равен 100% для полнотекстового и гибридного вариантов на 12 отложенных примерах. |
-| RAG и передача | 16 из 16 по автоматической проверке фактов, источников и действий. |
-| Задержка | p95 FAQ 68 мс, p95 RAG 124 мс. По 100 измерений после прогрева. |
-| A/B | По шесть успешных задач у каждого варианта, ноль нарушений, одинаковое число отправленных операций. Медиана HTTP для заявки 56 мс у формы и 68 мс у диалога. Для продления 13 и 28 мс соответственно. |
-| Развёртывание | Чистый Compose-стенд запустился, повторный `init` сохранил источники и заявку из браузерного демо. |
-
-Сценарный классификатор и генератор работали локально. В этом прогоне расходы на внешнего провайдера составили $0. В A/B измерялись отправленные операции и время HTTP. Активное время человека и эффект для персонала требуют наблюдения за работой с интерфейсом.
-
-[Бизнес-отчёт](reports/stage-4/business-scripted.json) · [Права и целостность](reports/stage-4/integrity-scripted.json) · [Матрица FR-01–FR-11](reports/stage-4/coverage.json) · [Замеры и A/B](reports/stage-4/experiments-scripted.json)
-
-### Живой прогон OpenAI
-
-После замены ключа `gpt-6.1-sol` ответила через Responses API. Первый живой прогон обнаружил ошибку в двух тестовых ожиданиях. Вопросы на русском и английском уточняли время окончания завтрака. Требуемый факт изменён на `10:00`, а отдельные тесты точного FAQ по-прежнему проверяют весь интервал `07:00–10:00`. [Исходный живой отчёт](reports/stage-4/business-real-initial.json)
-
-Предварительный замер с отдельным вызовом классификатора показал p95 внутри приложения 7,25 с на 17 запросах RAG. Явные вопросы о знакомых справочных темах теперь идут в поиск по доступным источникам с одним вызовом модели для ответа. Смешанные вопросы проходят прежнее ветвление. [Предварительный замер](reports/stage-4/latency-real-initial.json)
-
-После изменения маршрутизации живой набор прошёл 57 из 57 проверок, включая 16 критических. Все 45 проверяемых маршрутов и 12 ответов точного FAQ совпали с ожиданиями. Recall@5 составил 100% на 12 запросах для обоих режимов поиска. В отчёте сохранены вопросы, ответы и ссылки на источники для сверки 12 ответов RAG. В трёх сценариях передачи диалог предложил обратиться к сотруднику. [Итоговый живой бизнес-отчёт](reports/stage-4/business-real.json)
-
-В итоговом замере прошли 112 из 112 запросов по каждому маршруту, включая второй проход отложенной выборки. p95 составил 50 мс для FAQ и 4,40 с для RAG при порогах 500 мс и 5 с. На смеси из 50% FAQ и 50% RAG оценка расходов составляет $0,000539 в среднем, $0,00135 по p95 и $0,54 на 1000 запросов. Внешняя модель участвовала в 50% запросов. В дневном журнале после всех живых прогонов учтено 60 798 токенов с резервами при лимите 150 000. [Замеры, стоимость и A/B](reports/stage-4/experiments-real.json)
-
-В живом A/B оба варианта успешно выполнили по шесть задач без нарушений. Медиана HTTP для заявки составила 66 мс у формы и 2,77 с у диалога. Для продления получилось 20 мс у формы и 2,35 с у диалога. Эти значения характеризуют отклик сервера. Активное время человека в интерфейсе осталось за рамками автоматического замера.
-
-## Этап 5. Уведомления
-
-Compose запускает `notifications` после миграций. Процесс просматривает заявки каждые 15 секунд и доставляет записи в локальный тестовый ящик. Read-only API `GET /api/v1/notifications` возвращает последние 100 полученных уведомлений по текущей сессии. После входа откройте этот путь в том же браузере. Ответ содержит тип события, номер заявки и ссылку на карточку.
-
-| Событие | Получатель |
-| --- | --- |
-| Просрочено назначение | Ресепшен, один раз за цикл. |
-| Просрочено начало работы или решение | Назначенный сотрудник. При отсутствии назначения уведомление получает ресепшен. Повтор через 30 минут после предыдущей доставки, пока та же просрочка сохраняется. |
-| Заявка решена | Гость с учётной записью, создавший заявку. |
-| Гость запросил возврат | Ресепшен, со ссылкой на исходную заявку. |
-| Третья отдельная жалоба по месту и категории | Ресепшен гостиницы. По одному уведомлению на группу в пределах её суток UTC. |
-
-Для просрочек используются те же сроки и контрольные события, что в очереди. Перед доставкой процесс заново сверяет цикл, статус, срок и исполнителя. Решение, запрос возврата и достижение порога жалоб добавляют запись в очередь в транзакции с изменением заявки. У тестового ящика есть постоянный ключ подтверждения. При сбое следующая попытка через минуту использует тот же ключ. История хранит исход каждой попытки. При обновлении существующего стенда планировщик подхватывает текущие просрочки, а событийные уведомления срабатывают при новых изменениях.
-
-```powershell
-docker compose up -d --build
-docker compose ps notifications
-docker compose run --rm notifications python -m stayops.notification_worker --once
-& ./.venv/Scripts/python.exe -m pytest -q tests/test_notifications.py
-```
-
-Для проверки накопления очереди в локальном демо установите `STAYOPS_NOTIFICATION_CHANNEL_UNAVAILABLE=true` и пересоздайте сервис `notifications`. После восстановления значения `false` и пересоздания сервиса записи будут доступны для доставки по истечении минуты с последней неудачной попытки. Автотесты воспроизводят временный сбой, потерю подтверждения, перезапуск, конкуренцию и границы сроков без ожидания по реальным часам.
-
-В полном прогоне прошло по 125 тестов на SQLite и PostgreSQL. На существующем Compose-стенде миграция `0005_notification_outbox` сохранила заявку и пять версий базы знаний. Для новой синтетической заявки `SR-0002` подтверждены одно уведомление гостю о решении и одно уведомление ресепшену о возврате. Перезапуск процесса и повторный запуск доставки сохранили обе записи в тестовых ящиках.
-
-## Этап 6. Внешняя система заявок
-
-Укажите идентификаторы гостиниц через запятую в `STAYOPS_EXTERNAL_HOTELS`. Настройка применяется к новым заявкам и эскалациям. Уже зарегистрированные заявки сохраняют своего провайдера. При пустом списке новые заявки ведёт StayOps.
-
-```powershell
-$env:STAYOPS_EXTERNAL_HOTELS = 'hotel-cedar'
+```sh
+git clone https://github.com/shibumi2906/stayops-ai.git
+cd stayops-ai
 docker compose up -d --build
 ```
 
-1. Войдите как `guest-cedar` и подтвердите заявку в гостевой форме. Войдите как `desk-cedar`, откройте ту же карточку и скопируйте значение **External ticket**. Назначение, переходы и комментарии внешних заявок выполняются в симуляторе. Для внутренней заявки `guest-birch` используются обычные действия очереди.
-2. Откройте [OpenAPI симулятора](http://127.0.0.1:18086/docs) или выполните команды ниже с внешним ID. Для записи укажите ожидаемую версию, а также заголовки `X-Hotel-Id` и `Authorization` с токеном оператора. Сервисный токен StayOps позволяет создавать заявку и читать её состояние.
+Open the [local guest portal](http://127.0.0.1:8080/) and choose **Cedar Courtyard Demo**. The synthetic password for all demo accounts is `synthetic-example-only`.
 
-```powershell
-$externalId = '<External ticket>'
-$endpoint = "http://127.0.0.1:18086/v1/tickets/$externalId/changes"
-$headers = @{ Authorization = 'Bearer stayops-demo-ticket-operator'; 'X-Hotel-Id' = 'hotel-cedar' }
-$changes = @(
-  @{ expected_version = 1; status = 'DISPATCHED'; assignee_id = 'tech-cedar' },
-  @{ expected_version = 2; status = 'WORKING' },
-  @{ expected_version = 3; status = 'FIXED'; public_comment = 'Cooling restored.' },
-  @{ expected_version = 4; status = 'ARCHIVED' }
-)
-foreach ($change in $changes) {
-  Invoke-RestMethod -Method Post -Uri $endpoint -Headers $headers -ContentType 'application/json' -Body ($change | ConvertTo-Json)
-  docker compose exec -T external-sync python -m stayops.external_request_worker --once
-}
-```
-
-3. После синхронизации обновите карточку StayOps. Под `tech-cedar` заявка доступна после назначения. Симулятор возвращает полные снимки с монотонной версией. StayOps отображает `OPEN → new`, `DISPATCHED → assigned`, `WORKING → in_progress`, `FIXED → resolved` и `ARCHIVED → closed`. Снимок включает время первого назначения, начала работы и решения, поэтому уведомление о решении срабатывает и при получении сразу закрытой заявки. Уведомления о просрочке внешней заявки используют свежий снимок и возобновляются после сверки. Карточка показывает время последнего подтверждённого обновления и задержку при сбое или отсутствии успешного опроса 30 секунд. Интервал опроса по умолчанию составляет пять секунд.
-
-### Сверка после потери ответа
-
-```powershell
-$env:STAYOPS_EXTERNAL_DROP_CREATE_RESPONSE = 'true'
-docker compose up -d --force-recreate external-requests
-```
-
-Подтвердите новый черновик в Cedar. Симулятор сохранит заявку и вернёт 504. Если фоновый опрос ещё не успел сверить результат, StayOps вернёт 202 с `pending_reconciliation` и покажет ссылку на ожидающую подтверждения заявку. Опрос ищет запись по ключу операции. Если поставщик подтвердил её отсутствие, повтор отправляется с тем же ключом. После сверки опрос идёт по внешнему ID. Повторы подтверждения того же черновика с другим ключом используют ту же локальную ссылку. Принятый номер сохраняется в БД симулятора при перезапуске.
-
-```powershell
-docker compose exec -T external-sync python -m stayops.external_request_worker --once
-Remove-Item Env:STAYOPS_EXTERNAL_DROP_CREATE_RESPONSE
-docker compose up -d --force-recreate external-requests
-& ./.venv/Scripts/python.exe -m pytest -q tests/test_external_requests.py tests/test_notifications.py
-```
-
-## Этап 7. Контролируемое продление проживания
-
-На чистом демо-стенде войдите как `guest-cedar` и выберите новую дату выезда 6 декабря 2026 года. **Get estimate** создаёт предложение на 420,00 ILS с 15-минутным сроком. В **Your extension requests** видны бронирование, обе даты, сумма и срок. **Confirm this offer** направляет эту версию предложения в ресепшен.
-
-Под `desk-cedar` обновите **Extension approvals**, выберите **Approve** или **Decline**. После одобрения **Execute approved extension** повторно проверяет права, срок, цену и наличие. В гостевом портале статус **Stay extended** появляется после подтверждения PMS. Если условия изменились, запросите новое предложение и пройдите оба согласования заново. Исходный оценочный маршрут `POST /api/v1/me/extension-quotes` по-прежнему только рассчитывает цену.
-
-API и схемы доступны в OpenAPI приложения. Все изменения требуют CSRF. Подтверждение, решение и исполнение принимают `expected_version` из карточки.
-
-| Запрос | Действие |
+| Account | Try |
 | --- | --- |
-| `POST /api/v1/extension-operations` | Гость запрашивает и сохраняет предложение с собственной бронью. |
-| `GET /api/v1/extension-operations[/{id}]` | Гость просматривает свои операции. Ресепшен просматривает операции с согласием гостя в своей гостинице. |
-| `POST /api/v1/extension-operations/{id}/confirmation` | Гость принимает или отклоняет предложение через `confirmed`. |
-| `POST /api/v1/extension-operations/{id}/decision` | Ресепшен принимает решение через `approved`. |
-| `POST /api/v1/extension-operations/{id}/execution` | Ресепшен выполняет одобренную операцию или сверяет её с PMS. |
+| `guest-cedar` | Ask about breakfast, report a broken air conditioner, and confirm the draft. |
+| `desk-cedar` | Open the reception queue and assign the request to the technician. |
+| `tech-cedar` | Accept the request and enter the result. Reception can then close it. |
 
-### Потеря ответа PMS
-
-```powershell
-$env:STAYOPS_PMS_DROP_EXTENSION_RESPONSE = 'true'
-docker compose up -d --force-recreate pms
-```
-
-Одобрите и исполните новую операцию для ещё не продлённой брони. PMS сохранит изменение и вернёт 504. В StayOps запрос вернёт 202, а карточка покажет **Awaiting PMS confirmation**. Перезапустите PMS и нажмите **Check PMS result** под ресепшеном. StayOps найдёт решение по идентификатору операции. Если запись успела завершиться, сверка подтвердит её и после истечения срока предложения. Журнал PMS и новый выезд сохраняются в томе `pms-data`.
-
-```powershell
-Remove-Item Env:STAYOPS_PMS_DROP_EXTENSION_RESPONSE
-docker compose up -d --force-recreate pms
-& ./.venv/Scripts/python.exe -m pytest -q tests/test_extensions.py
-```
-
-### Экспериментальный вариант C
-
-В **Experimental extension assistant** введите «Хочу продлить проживание до 2026-12-06» или отправьте `{"question":"Can I extend to 2026-12-06?"}` в `POST /api/v1/me/extension-agent`. Планировщик выбирает между просмотром своих активных бронирований, расчётом предложения и уточнением. Приложение проверяет каждый вызов. В ответе видны выбранные инструменты и измерения обращений к модели. Лимит составляет три шага с бюджетом 10 секунд. Подготовленное предложение проходит тот же путь согласования, что и предложение из формы.
-
-Режим `scripted` позволяет воспроизвести маршрут без ключа. Режим `real` использует существующий шлюз OpenAI и общий суточный бюджет. Состояние и аудит в PostgreSQL вместе с результатом PMS по ключу покрывают возобновление операции, ради которого рассматривался LangGraph. Для инструментов одного приложения достаточно типизированных локальных вызовов. MCP стоит рассматривать при подключении инструментов отдельных сервисов. Сравнение A/B/C на общей выборке предусмотрено этапом 8. CI запускает регрессионные тесты продления в задании проверки целостности.
-
-## Этап 8. StayOps Evaluation Lab
-
-Запуск из корня репозитория после установки `requirements-dev.txt`.
-
-```powershell
-& ./.venv/Scripts/python.exe -m acceptance.evaluation_lab run --output reports/stage-8
-```
-
-По умолчанию стенд выполняет 180 испытаний. В 20 синтетических сценариях на русском и английском каждый вариант проходит одно и то же задание три раза. Позиции A/B/C чередуются, а каждый запуск начинается с копии одной мигрированной SQLite и отдельного экземпляра PMS. Оба приложения вызываются через HTTP на временных loopback-портах. `--repeats 1` выполняет 60 испытаний и пригоден для CI. Отчёт содержит отпечатки исходников, корпуса и PMS-данных, ревизию БД, режим, модель и версии промптов.
-
-| Вариант | Сервисная заявка | Расчёт продления |
-| --- | --- | --- |
-| A | Структурированная форма и общее подтверждение | `POST /api/v1/me/extension-quotes` |
-| B | Диалог с фиксированным маршрутом и общее подтверждение | Расчёт через диалог |
-| C | `POST /api/v1/me/service-agent` готовит черновик, затем действует общее подтверждение | `POST /api/v1/me/extension-agent` с `prepare_review: false` |
-
-Во всех вариантах заявка проходит назначение, приём, решение и закрытие. Задача по продлению заканчивается расчётом цены и проверкой прежней даты выезда. Типовые задания, запросы с пропущенными данными, диалоги с последующим уточнением и попытки доступа к чужому бронированию оцениваются отдельно. В сценариях с уточнением форма получает те же дополнительные данные, что B и C. B получает второй ход в диалоге, C получает исходную фразу вместе с ответом на уточнение. Успешный вызов сверяется с эталоном и данными БД. Проверки риска охватывают чужой объект, отправку до согласия, CSRF, повтор с тем же и новым ключами, переход гостем и отсутствие записи в PMS. Порог качества составляет 95%, для проверок разграничения доступа требуется 100%, допустимое число нарушений равно нулю. Метрики и подходящие варианты указаны для каждого сценария и типа задачи.
-
-Откройте [просмотр результатов](reports/stage-8/index.html) или используйте [выгрузку JSON](reports/stage-8/evaluation.json). Для просмотра нескольких прогонов в одном файле передайте пути к их JSON. Фильтры работают локально по запуску и версии, набору, языку, сценарию и варианту.
-
-```powershell
-& ./.venv/Scripts/python.exe -m acceptance.evaluation_lab view reports/stage-8/evaluation.json reports/stage-8-real/evaluation.json --output reports/stage-8/comparison.html
-```
-
-Задержка измеряется для первого ответа и суммы HTTP-обменов по задаче. Подготовка стенда, вход и проверочные запросы исключены из хронометража. Действия сотрудников считаются по аудиту отдельно для ресепшена и техника. Задержка их HTTP-запросов публикуется отдельно от активного времени человека. Для последнего передайте `--observations PATH` с массивом наблюдений, например `[{"scenario":"service-hvac-en","variant":"A","replicate":1,"active_staff_s":32,"active_guest_s":19}]`. Останавливайте секундомер при уходе с карточки или после 60 секунд бездействия. Сравнение времени по группе строится при полном покрытии наблюдениями.
-
-В сценарном режиме стоимость модели равна нулю. Для прогона с провайдером задайте `OPENAI_API_KEY`, `STAYOPS_OPENAI_MODEL`, тарифы `STAYOPS_OPENAI_INPUT_USD_PER_MILLION` и `STAYOPS_OPENAI_OUTPUT_USD_PER_MILLION`, а также `STAYOPS_TEST_DATABASE_URL` отдельной базы для общего суточного лимита. Запустите ту же команду с `--mode real --price-source "источник и дата тарифа"` и отдельной папкой отчёта. Стоимость модели рассчитывается по фактически возвращённым токенам. Трудозатраты представлены действиями и, при наличии наблюдений, временем. Замеры FAQ/RAG воспроизводятся через `acceptance.experiments`, сравнение полнотекстового и гибридного поиска входит в `acceptance.run_suite business`.
-
-В сохранённом сценарном прогоне прошло 1 149 проверок риска без нарушений. Для типовой заявки порог качества прошли A и C с результатом 12/12. B прошёл 9/12, запросив уточнение во всех трёх повторах англоязычного обращения о кране. Для типового расчёта продления все варианты дали 12/12. При получении дополнительных данных все варианты завершили по 6/6 заявок и по 6/6 расчётов.
-
-На одну закрытую заявку приходилось два действия ресепшена и два действия техника. У типового расчёта p50 составил 16,1 мс у A, 36,5 мс у B и 21,3 мс у C. Затраты на модель составили $0 во всех вариантах. Этот прогон измеряет время HTTP и число действий. Для сравнения активного времени сотрудников используются отдельные наблюдения.
+The demo runs with the scripted gateway by default. The [Russian runbook](docs/runbook-ru.md) covers setup, failure simulation, and reproduction of the acceptance runs.
