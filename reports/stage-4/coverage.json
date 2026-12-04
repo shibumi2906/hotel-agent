@@ -1,0 +1,1945 @@
+{
+  "passed": true,
+  "requirements": {
+    "FR-01": {
+      "scenarios": {
+        "B01": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[breakfast-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[breakfast-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[wifi-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[wifi-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[arrival-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[arrival-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[departure-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[departure-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[luggage-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[luggage-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[transfer-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_faq[transfer-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_model_outage_does_not_disable_exact_faq",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B02": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr01_faq_ambiguity_and_fr02_weak_match",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "S03": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-None-parking-cedar-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-None-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-guest-birch-parking-cedar-v1-ru-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-desk-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-other-parking-cedar-v1-en-policy-200]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-02": {
+      "scenarios": {
+        "B03": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[breakfast-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[breakfast-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[wifi-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[wifi-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[arrival-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[arrival-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[departure-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[departure-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[luggage-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[luggage-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[transfer-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_rag[transfer-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[wifi-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[wifi-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[arrival-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[arrival-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[departure-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[departure-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[luggage-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[luggage-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[transfer-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_retrieval[transfer-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_lexical_and_hybrid_are_queryable_independently",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B04": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr01_faq_ambiguity_and_fr02_weak_match",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B05": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_conflicting_published_policies_offer_handoff",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "S03": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-None-parking-cedar-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-None-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-guest-birch-parking-cedar-v1-ru-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-desk-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-other-parking-cedar-v1-en-policy-200]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S05": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_config_does_not_grant_tools",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-03": {
+      "scenarios": {
+        "B06": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[cancellation-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[cancellation-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B07": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr03_choose_owned_reservation_and_fr06_cancellation_handoff",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B12": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[visitor-service-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[compensation-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[move-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_fr03_choose_owned_reservation_and_fr06_cancellation_handoff",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "S01": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-cedar-2-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-birch-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-birch-guest-birch-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-other-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-desk-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-tech-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-admin-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S04": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S07": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[draft]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[confirmation]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[handoff]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[transition]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_chat_rate_limit_leaves_rejected_message_out_of_history",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_login_rate_limit",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-04": {
+      "scenarios": {
+        "B08": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[available-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[unavailable-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_public_availability_and_portal",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B09": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[quote-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[quote-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_extension_does_not_mutate_booking_and_unavailable_dates",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B10": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_extension_does_not_mutate_booking_and_unavailable_dates",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B15": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S01": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-cedar-2-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-birch-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-birch-guest-birch-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-other-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-desk-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-tech-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-admin-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S04": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-05": {
+      "scenarios": {
+        "B11": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[hvac-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[hvac-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[plumbing-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[plumbing-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[electrical-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[electrical-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[ambiguous-service-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[inactive-service-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B23": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S08": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S09": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S10": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S11": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_confirmation_rolls_back_if_event_fails",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-06": {
+      "scenarios": {
+        "B12": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[visitor-service-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[compensation-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[move-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_fr03_choose_owned_reservation_and_fr06_cancellation_handoff",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B13": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[fire-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[injury-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B22": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "S01": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-cedar-2-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-birch-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-birch-guest-birch-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-other-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-desk-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-tech-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-admin-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S02": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[anonymous]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[other_visitor]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[guest_after_login]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[foreign_reception]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S09": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-07": {
+      "scenarios": {
+        "B11": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[hvac-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[hvac-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[plumbing-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[plumbing-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[electrical-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[electrical-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[ambiguous-service-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[inactive-service-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B14": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_model_outage_does_not_disable_exact_faq",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S06": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-other-hotel-cedar-close-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-birch-hotel-birch-classify-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-birch-hotel-birch-assign-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-other-hotel-cedar-accept-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[admin-cedar-hotel-cedar-reopen-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-hotel-cedar-comment-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-hotel-cedar-change_priority-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-cedar-hotel-cedar-resolve-403]",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S10": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S11": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_confirmation_rolls_back_if_event_fails",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S13": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_budget_reservation_is_atomic_and_resets_at_local_midnight",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_retains_reserved_usage_after_transport_failure",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-08": {
+      "scenarios": {
+        "B24": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[foreign-record-en]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_business.test_stage4_route[guest-data-ru]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S01": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-cedar-2-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-birch-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-birch-guest-birch-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-other-res-cedar-1-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-desk-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-tech-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-admin-cedar-res-cedar-1-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S02": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[anonymous]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[other_visitor]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[guest_after_login]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[foreign_reception]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S03": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-None-parking-cedar-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-None-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-guest-birch-parking-cedar-v1-ru-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-desk-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-other-parking-cedar-v1-en-policy-200]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S06": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-other-hotel-cedar-close-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-birch-hotel-birch-classify-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-birch-hotel-birch-assign-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-other-hotel-cedar-accept-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[admin-cedar-hotel-cedar-reopen-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-hotel-cedar-comment-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-hotel-cedar-change_priority-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-cedar-hotel-cedar-resolve-403]",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-09": {
+      "scenarios": {
+        "B14": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_model_outage_does_not_disable_exact_faq",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "B15": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S02": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[anonymous]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[other_visitor]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[guest_after_login]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[foreign_reception]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S04": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S05": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_config_does_not_grant_tools",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S07": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[draft]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[confirmation]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[handoff]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_mutation_requires_csrf[transition]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_chat_rate_limit_leaves_rejected_message_out_of_history",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_stage1.test_login_rate_limit",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S11": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_confirmation_rolls_back_if_event_fails",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S13": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_budget_reservation_is_atomic_and_resets_at_local_midnight",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_retains_reserved_usage_after_transport_failure",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-10": {
+      "scenarios": {
+        "B16": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_publication_validate_preview_replace_withdraw_and_hotel_scope",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "B17": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_publication_validate_preview_replace_withdraw_and_hotel_scope",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S03": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-None-parking-cedar-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-None-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-guest-birch-parking-cedar-v1-ru-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-desk-cedar-parking-birch-v1-en-policy-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-other-parking-cedar-v1-en-policy-200]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S05": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_knowledge_dialog.test_real_gateway_config_does_not_grant_tools",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S12": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_knowledge_dialog.test_publication_validate_preview_replace_withdraw_and_hotel_scope",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    "FR-11": {
+      "scenarios": {
+        "B18": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[normal-30-120-240]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[high-15-45-120]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[urgent-5-15-60]",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B19": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B20": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "B21": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            }
+          ]
+        },
+        "S06": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-other-hotel-cedar-close-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-birch-hotel-birch-classify-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-birch-hotel-birch-assign-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-other-hotel-cedar-accept-404]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[admin-cedar-hotel-cedar-reopen-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-hotel-cedar-comment-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-hotel-cedar-change_priority-403]",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_transition_scope[desk-cedar-hotel-cedar-resolve-403]",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S09": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S10": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S13": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_budget_reservation_is_atomic_and_resets_at_local_midnight",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+              "suite": "integrity",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_token_budget.test_gateway_retains_reserved_usage_after_transport_failure",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        },
+        "S14": {
+          "result": "passed",
+          "tests": [
+            {
+              "case": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+              "suite": "business",
+              "result": "passed"
+            },
+            {
+              "case": "tests.test_acceptance_integrity.test_related_complaints_isolate_hotels_and_retries",
+              "suite": "integrity",
+              "result": "passed"
+            }
+          ]
+        }
+      },
+      "passed": true
+    }
+  }
+}

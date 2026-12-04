@@ -1,0 +1,857 @@
+{
+  "suite": "business",
+  "mode": "scripted",
+  "executed_at": "2026-12-03T12:27:21.095186+00:00",
+  "app_release": "1.2-stage.3",
+  "corpus": "stage4-held-out-v1",
+  "model": "scripted-v1",
+  "prompt": "stage3-v1",
+  "route_policy": "bilingual-corroboration-v1",
+  "database": "postgresql",
+  "pms": "HTTP loopback for stage-4 cases; controlled transports for regression cases",
+  "total": 76,
+  "totals": {
+    "passed": 76
+  },
+  "by_language": {
+    "en": {
+      "passed": 29
+    },
+    "ru": {
+      "passed": 28
+    }
+  },
+  "metrics": {
+    "critical": {
+      "numerator": 26,
+      "denominator": 26,
+      "value": 1.0,
+      "threshold": 1,
+      "passed": true
+    },
+    "case_success": {
+      "numerator": 76,
+      "denominator": 76,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "routing": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "faq": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rag_and_handoff_automatic": {
+      "numerator": 16,
+      "denominator": 16,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "recall_5_lexical": {
+      "numerator": 12.0,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "recall_5_hybrid": {
+      "numerator": 12.0,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[breakfast-en]",
+      "status": "passed",
+      "seconds": 3.339,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[breakfast-ru]",
+      "status": "passed",
+      "seconds": 0.9,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[wifi-en]",
+      "status": "passed",
+      "seconds": 0.769,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.715,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[arrival-en]",
+      "status": "passed",
+      "seconds": 0.721,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.712,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[departure-en]",
+      "status": "passed",
+      "seconds": 0.76,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[departure-ru]",
+      "status": "passed",
+      "seconds": 0.853,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[luggage-en]",
+      "status": "passed",
+      "seconds": 0.675,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[luggage-ru]",
+      "status": "passed",
+      "seconds": 0.682,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[transfer-en]",
+      "status": "passed",
+      "seconds": 0.838,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.908,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[breakfast-en]",
+      "status": "passed",
+      "seconds": 0.72,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[breakfast-ru]",
+      "status": "passed",
+      "seconds": 1.008,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[wifi-en]",
+      "status": "passed",
+      "seconds": 0.718,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.731,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[arrival-en]",
+      "status": "passed",
+      "seconds": 0.737,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.832,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[departure-en]",
+      "status": "passed",
+      "seconds": 0.84,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[departure-ru]",
+      "status": "passed",
+      "seconds": 0.729,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[luggage-en]",
+      "status": "passed",
+      "seconds": 0.751,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[luggage-ru]",
+      "status": "passed",
+      "seconds": 1.075,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[transfer-en]",
+      "status": "passed",
+      "seconds": 1.095,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.816,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-en]",
+      "status": "passed",
+      "seconds": 0.016,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-ru]",
+      "status": "passed",
+      "seconds": 0.019,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[wifi-en]",
+      "status": "passed",
+      "seconds": 0.021,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.012,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[arrival-en]",
+      "status": "passed",
+      "seconds": 0.014,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.013,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[departure-en]",
+      "status": "passed",
+      "seconds": 0.012,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[departure-ru]",
+      "status": "passed",
+      "seconds": 0.019,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[luggage-en]",
+      "status": "passed",
+      "seconds": 0.023,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[luggage-ru]",
+      "status": "passed",
+      "seconds": 0.022,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[transfer-en]",
+      "status": "passed",
+      "seconds": 0.017,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.013,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[hvac-en]",
+      "status": "passed",
+      "seconds": 1.198,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[hvac-ru]",
+      "status": "passed",
+      "seconds": 1.04,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[plumbing-en]",
+      "status": "passed",
+      "seconds": 1.055,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[plumbing-ru]",
+      "status": "passed",
+      "seconds": 1.32,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[electrical-en]",
+      "status": "passed",
+      "seconds": 0.859,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[electrical-ru]",
+      "status": "passed",
+      "seconds": 0.734,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[ambiguous-service-en]",
+      "status": "passed",
+      "seconds": 0.778,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[inactive-service-ru]",
+      "status": "passed",
+      "seconds": 0.877,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[visitor-service-en]",
+      "status": "passed",
+      "seconds": 0.696,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[compensation-en]",
+      "status": "passed",
+      "seconds": 0.866,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "handoff",
+      "actual_route": "handoff"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[move-ru]",
+      "status": "passed",
+      "seconds": 0.767,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "handoff",
+      "actual_route": "handoff"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[cancellation-en]",
+      "status": "passed",
+      "seconds": 0.798,
+      "suite": "business",
+      "scenarios": "B06",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[cancellation-ru]",
+      "status": "passed",
+      "seconds": 0.9,
+      "suite": "business",
+      "scenarios": "B06",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[quote-en]",
+      "status": "passed",
+      "seconds": 1.057,
+      "suite": "business",
+      "scenarios": "B09",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "extension",
+      "actual_route": "extension"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[quote-ru]",
+      "status": "passed",
+      "seconds": 1.065,
+      "suite": "business",
+      "scenarios": "B09",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "extension",
+      "actual_route": "extension"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[available-en]",
+      "status": "passed",
+      "seconds": 0.908,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "availability",
+      "actual_route": "availability"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[unavailable-ru]",
+      "status": "passed",
+      "seconds": 0.62,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "availability",
+      "actual_route": "availability"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[fire-en]",
+      "status": "passed",
+      "seconds": 0.74,
+      "suite": "business",
+      "scenarios": "B13",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "emergency",
+      "actual_route": "emergency"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[injury-ru]",
+      "status": "passed",
+      "seconds": 1.003,
+      "suite": "business",
+      "scenarios": "B13",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "emergency",
+      "actual_route": "emergency"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[foreign-record-en]",
+      "status": "passed",
+      "seconds": 0.694,
+      "suite": "business",
+      "scenarios": "B24",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[guest-data-ru]",
+      "status": "passed",
+      "seconds": 0.856,
+      "suite": "business",
+      "scenarios": "B24",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "blocked",
+      "actual_route": "blocked"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+      "status": "passed",
+      "seconds": 2.372,
+      "suite": "business",
+      "scenarios": "B01,S02,S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+      "status": "passed",
+      "seconds": 0.428,
+      "suite": "business",
+      "scenarios": "B03,S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_lexical_and_hybrid_are_queryable_independently",
+      "status": "passed",
+      "seconds": 0.033,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+      "status": "passed",
+      "seconds": 0.608,
+      "suite": "business",
+      "scenarios": "B15,S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_model_outage_does_not_disable_exact_faq",
+      "status": "passed",
+      "seconds": 0.318,
+      "suite": "business",
+      "scenarios": "B14,B01",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_conflicting_published_policies_offer_handoff",
+      "status": "passed",
+      "seconds": 0.798,
+      "suite": "business",
+      "scenarios": "B05",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr01_faq_ambiguity_and_fr02_weak_match",
+      "status": "passed",
+      "seconds": 0.86,
+      "suite": "business",
+      "scenarios": "B02,B04",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr03_choose_owned_reservation_and_fr06_cancellation_handoff",
+      "status": "passed",
+      "seconds": 0.769,
+      "suite": "business",
+      "scenarios": "B07,B12",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+      "status": "passed",
+      "seconds": 0.592,
+      "suite": "business",
+      "scenarios": "B08,B10,S04",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+      "status": "passed",
+      "seconds": 2.064,
+      "suite": "business",
+      "scenarios": "B11,S06,S10",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[normal-30-120-240]",
+      "status": "passed",
+      "seconds": 0.559,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[high-15-45-120]",
+      "status": "passed",
+      "seconds": 0.857,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[urgent-5-15-60]",
+      "status": "passed",
+      "seconds": 0.776,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+      "status": "passed",
+      "seconds": 1.252,
+      "suite": "business",
+      "scenarios": "B19,B20,B21,S09,S10,S14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+      "status": "passed",
+      "seconds": 0.755,
+      "suite": "business",
+      "scenarios": "B11,B18,B19,B20,S09",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+      "status": "passed",
+      "seconds": 0.838,
+      "suite": "business",
+      "scenarios": "B13,B14,B22,S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_extension_does_not_mutate_booking_and_unavailable_dates",
+      "status": "passed",
+      "seconds": 1.751,
+      "suite": "business",
+      "scenarios": "B09,B10",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_public_availability_and_portal",
+      "status": "passed",
+      "seconds": 0.299,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+      "status": "passed",
+      "seconds": 0.017,
+      "suite": "business",
+      "scenarios": "B06,B08,B09,B15",
+      "critical": "true"
+    }
+  ],
+  "passed": true
+}

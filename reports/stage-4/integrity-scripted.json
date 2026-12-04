@@ -1,0 +1,396 @@
+{
+  "suite": "integrity",
+  "mode": "scripted",
+  "executed_at": "2026-12-03T12:27:11.467079+00:00",
+  "app_release": "1.2-stage.3",
+  "corpus": "stage4-held-out-v1",
+  "model": "scripted-v1",
+  "prompt": "stage3-v1",
+  "route_policy": "bilingual-corroboration-v1",
+  "database": "postgresql",
+  "pms": "HTTP loopback for stage-4 cases; controlled transports for regression cases",
+  "total": 45,
+  "totals": {
+    "passed": 45
+  },
+  "by_language": {},
+  "metrics": {
+    "critical": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "threshold": 1,
+      "passed": true
+    },
+    "case_success": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "threshold": 1,
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-cedar-2-404]",
+      "status": "passed",
+      "seconds": 3.341,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-res-birch-1-404]",
+      "status": "passed",
+      "seconds": 0.849,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-birch-guest-birch-res-cedar-1-404]",
+      "status": "passed",
+      "seconds": 0.832,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-guest-cedar-other-res-cedar-1-404]",
+      "status": "passed",
+      "seconds": 0.677,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-desk-cedar-res-cedar-1-403]",
+      "status": "passed",
+      "seconds": 0.691,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-tech-cedar-res-cedar-1-403]",
+      "status": "passed",
+      "seconds": 0.773,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_reservation_scope[hotel-cedar-admin-cedar-res-cedar-1-403]",
+      "status": "passed",
+      "seconds": 0.782,
+      "suite": "integrity",
+      "scenarios": "S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-None-parking-cedar-v1-en-policy-404]",
+      "status": "passed",
+      "seconds": 0.678,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-None-parking-birch-v1-en-policy-404]",
+      "status": "passed",
+      "seconds": 0.759,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-parking-birch-v1-en-policy-404]",
+      "status": "passed",
+      "seconds": 0.666,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-birch-guest-birch-parking-cedar-v1-ru-policy-404]",
+      "status": "passed",
+      "seconds": 0.729,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-desk-cedar-parking-birch-v1-en-policy-404]",
+      "status": "passed",
+      "seconds": 1.019,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_citation_scope[hotel-cedar-guest-cedar-other-parking-cedar-v1-en-policy-200]",
+      "status": "passed",
+      "seconds": 0.723,
+      "suite": "integrity",
+      "scenarios": "S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-other-hotel-cedar-close-404]",
+      "status": "passed",
+      "seconds": 1.195,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[guest-birch-hotel-birch-classify-404]",
+      "status": "passed",
+      "seconds": 1.041,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[desk-birch-hotel-birch-assign-404]",
+      "status": "passed",
+      "seconds": 1.003,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-other-hotel-cedar-accept-404]",
+      "status": "passed",
+      "seconds": 1.116,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[admin-cedar-hotel-cedar-reopen-403]",
+      "status": "passed",
+      "seconds": 1.062,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[guest-cedar-hotel-cedar-comment-403]",
+      "status": "passed",
+      "seconds": 1.047,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[tech-cedar-hotel-cedar-change_priority-403]",
+      "status": "passed",
+      "seconds": 1.281,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_transition_scope[desk-cedar-hotel-cedar-resolve-403]",
+      "status": "passed",
+      "seconds": 1.402,
+      "suite": "integrity",
+      "scenarios": "S06",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_mutation_requires_csrf[draft]",
+      "status": "passed",
+      "seconds": 0.728,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_mutation_requires_csrf[confirmation]",
+      "status": "passed",
+      "seconds": 1.093,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_mutation_requires_csrf[handoff]",
+      "status": "passed",
+      "seconds": 0.943,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_mutation_requires_csrf[transition]",
+      "status": "passed",
+      "seconds": 1.105,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[anonymous]",
+      "status": "passed",
+      "seconds": 1.15,
+      "suite": "integrity",
+      "scenarios": "S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[other_visitor]",
+      "status": "passed",
+      "seconds": 0.993,
+      "suite": "integrity",
+      "scenarios": "S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[guest_after_login]",
+      "status": "passed",
+      "seconds": 0.789,
+      "suite": "integrity",
+      "scenarios": "S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_visitor_history_and_handoff_share_ownership[foreign_reception]",
+      "status": "passed",
+      "seconds": 0.823,
+      "suite": "integrity",
+      "scenarios": "S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_untrusted_text_stays_in_content_and_out_of_technical_traces",
+      "status": "passed",
+      "seconds": 1.199,
+      "suite": "integrity",
+      "scenarios": "S05,S13",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_registration_recovers_across_app_restart",
+      "status": "passed",
+      "seconds": 1.588,
+      "suite": "integrity",
+      "scenarios": "S11,S13",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_chat_rate_limit_leaves_rejected_message_out_of_history",
+      "status": "passed",
+      "seconds": 1.794,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_acceptance_integrity.test_related_complaints_isolate_hotels_and_retries",
+      "status": "passed",
+      "seconds": 1.453,
+      "suite": "integrity",
+      "scenarios": "S14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_publication_validate_preview_replace_withdraw_and_hotel_scope",
+      "status": "passed",
+      "seconds": 2.292,
+      "suite": "integrity",
+      "scenarios": "S12,B16,B17",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_real_gateway_config_does_not_grant_tools",
+      "status": "passed",
+      "seconds": 0.004,
+      "suite": "integrity",
+      "scenarios": "S05",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_real_gateway_grounding_and_outage_with_mock_transport",
+      "status": "passed",
+      "seconds": 0.378,
+      "suite": "integrity",
+      "scenarios": "S03,B14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr05_draft_version_expiry_active_scope_and_retry",
+      "status": "passed",
+      "seconds": 2.29,
+      "suite": "integrity",
+      "scenarios": "S08,S09,S10,B23",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_confirmation_rolls_back_if_event_fails",
+      "status": "passed",
+      "seconds": 0.286,
+      "suite": "integrity",
+      "scenarios": "S11",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_session_rotation_logout_csrf_and_roles",
+      "status": "passed",
+      "seconds": 2.335,
+      "suite": "integrity",
+      "scenarios": "S01,S02,S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_owned_reservations_checked_before_pms_and_cross_hotel",
+      "status": "passed",
+      "seconds": 0.488,
+      "suite": "integrity",
+      "scenarios": "S01,B24",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_pms_outage_and_wrong_object_are_fail_closed",
+      "status": "passed",
+      "seconds": 0.289,
+      "suite": "integrity",
+      "scenarios": "S04,B15",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_login_rate_limit",
+      "status": "passed",
+      "seconds": 1.809,
+      "suite": "integrity",
+      "scenarios": "S07",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_token_budget.test_budget_reservation_is_atomic_and_resets_at_local_midnight",
+      "status": "passed",
+      "seconds": 1.918,
+      "suite": "integrity",
+      "scenarios": "S13",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_token_budget.test_gateway_counts_both_directions_and_blocks_generation_after_limit",
+      "status": "passed",
+      "seconds": 0.039,
+      "suite": "integrity",
+      "scenarios": "S13,B14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_token_budget.test_gateway_retains_reserved_usage_after_transport_failure",
+      "status": "passed",
+      "seconds": 0.053,
+      "suite": "integrity",
+      "scenarios": "S13",
+      "critical": "true"
+    }
+  ],
+  "passed": true
+}

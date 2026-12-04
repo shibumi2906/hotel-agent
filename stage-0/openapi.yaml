@@ -1,0 +1,780 @@
+openapi: 3.1.0
+info:
+  title: StayOps AI MVP and PMS simulator
+  version: 1.2-stage.0
+  description: Public application API and separate internal PMS simulator. All examples are synthetic.
+servers:
+  - url: /
+security:
+  - Session: []
+paths:
+  /api/v1/session:
+    post:
+      operationId: login
+      summary: Authenticate a demo account and issue a new server session
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hotel_id, username, password]
+              properties:
+                hotel_id: {type: string}
+                username: {type: string}
+                password: {type: string, format: password, writeOnly: true}
+            example: {hotel_id: hotel-cedar, username: guest-cedar, password: synthetic-example-only}
+      responses:
+        '200':
+          description: New session. The anonymous conversation retains its original owner.
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+              example: 'stayops_session=example; HttpOnly; SameSite=Lax; Path=/'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [hotel_id, role, csrf_token]
+                properties:
+                  hotel_id: {type: string}
+                  role: {$ref: '#/components/schemas/Role'}
+                  csrf_token: {type: string}
+              example: {hotel_id: hotel-cedar, role: guest, csrf_token: synthetic-token}
+        '401': &unauthorized {$ref: '#/components/responses/Unauthorized'}
+        '422': &invalid {$ref: '#/components/responses/Invalid'}
+        '429': &rateLimited {$ref: '#/components/responses/RateLimited'}
+    delete:
+      operationId: logout
+      summary: Revoke the server session
+      parameters: &csrf [{$ref: '#/components/parameters/Csrf'}]
+      responses:
+        '204': {description: Session revoked and cookie cleared}
+        '401': *unauthorized
+        '403': &forbidden {$ref: '#/components/responses/Forbidden'}
+  /api/v1/conversations:
+    post:
+      operationId: createConversation
+      description: Signed-in sessions are hotel-scoped. With no session, start an isolated visitor session for the selected hotel. CSRF applies to an existing session.
+      security: [{Session: []}, {}]
+      parameters: [{$ref: '#/components/parameters/ExistingSessionCsrf'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hotel_id]
+              properties:
+                hotel_id: {type: string}
+            example: {hotel_id: hotel-cedar}
+      responses:
+        '201':
+          description: Conversation created. A new visitor session receives a session cookie and CSRF token.
+          headers:
+            Set-Cookie:
+              schema: {type: string}
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, hotel_id, csrf_token]
+                properties:
+                  id: {type: string}
+                  hotel_id: {type: string}
+                  csrf_token: {type: string}
+              example: {id: conv-cedar-1, hotel_id: hotel-cedar, csrf_token: synthetic-token}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': &hidden {$ref: '#/components/responses/Hidden'}
+        '422': *invalid
+  /api/v1/conversations/{id}/messages:
+    parameters: &id [{$ref: '#/components/parameters/Id'}]
+    post:
+      operationId: postMessage
+      description: The server checks session, hotel and owner or authorized staff assignment. The assistant pauses while reception controls the conversation.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: {type: string, minLength: 1}
+            example: {text: 'Во сколько завтрак?'}
+      responses:
+        '200':
+          description: Processing result, including explicit degradation and permitted next steps.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MessageResult'}
+              examples:
+                faq:
+                  value: {status: answered, message: 'С 07:00 до 10:00 по местному времени.', sources: [{id: breakfast-cedar-v1-ru, version: 1, url: /knowledge/breakfast-cedar-v1-ru}], request_id: example-faq}
+                pmsUnavailable:
+                  value: {status: unavailable, message: 'Reservation data is temporarily unavailable.', next_action: offer_handoff, sources: [], request_id: example-pms-outage}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '422': *invalid
+        '429': *rateLimited
+  /api/v1/conversations/{id}/handoffs:
+    parameters: *id
+    post:
+      operationId: handoffConversation
+      description: Conversation owner requests or explicitly agrees to handoff. Routes a new escalation through the same queue. Same key and body return the original result.
+      parameters: &writeOnce [{$ref: '#/components/parameters/Csrf'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason, confirmed]
+              properties:
+                reason: {type: string, minLength: 1}
+                confirmed: {const: true}
+            example: {reason: Room change requested, confirmed: true}
+      responses:
+        '201': &escalationResponse
+          description: Escalation committed
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+              example: {id: sr-cedar-esc-001, number: SR-004, url: /requests/sr-cedar-esc-001, type: escalation, status: new, priority: normal, version: 1, cycle: 1, updated_at: '2026-12-02T23:55:00Z', allowed_actions: []}
+        '200': *escalationResponse
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': &conflict {$ref: '#/components/responses/Conflict'}
+        '422': *invalid
+        '503': &unavailable {$ref: '#/components/responses/Unavailable'}
+  /api/v1/me/reservations:
+    get:
+      operationId: listMyReservations
+      description: Guest only. Scope is derived from the session and server-owned links. An optional hidden or unknown reservation ID returns the same 404.
+      parameters:
+        - {name: reservation_id, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Authorized reservations
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Reservation'}
+              example: [ &reservation {id: res-cedar-1, hotel_id: hotel-cedar, room_type_id: standard, place_id: room-302, status: in_house, check_in: '2026-12-01', check_out: '2026-12-05', hotel_timezone: Asia/Jerusalem, rate_plan_id: flexible, cancellation_deadline: '2026-11-30T18:00:00+02:00', cancellation_fee_minor: 12000, currency: ILS} ]
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '503': *unavailable
+  /api/v1/service-request-drafts:
+    post:
+      operationId: createDraft
+      description: Guest only, with a server-verified active stay and an owned conversation when supplied. Returns the version shown to the guest.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DraftDetails'
+                - type: object
+                  required: [reservation_id]
+                  properties:
+                    reservation_id: {type: string}
+                    conversation_id: {type: string}
+            example: {reservation_id: res-cedar-1, conversation_id: conv-cedar-1, category: hvac, place_id: room-302, description: The air conditioner does not cool.}
+      responses:
+        '201':
+          description: Draft version shown, with a 15-minute lifetime
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+              example: {draft_id: draft-cedar-1, draft_version: 1, expires_at: '2026-12-03T00:08:00Z', category: hvac, place_id: room-302, description: The air conditioner does not cool.}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/service-request-drafts/{id}:
+    parameters: *id
+    put:
+      operationId: replaceDraft
+      description: Owner replaces the expected version. The newly shown version starts its own 15-minute lifetime. Re-showing the same version leaves its expiration unchanged.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DraftDetails'
+                - type: object
+                  required: [expected_version]
+                  properties:
+                    expected_version: {$ref: '#/components/schemas/Version'}
+            example: {expected_version: 1, category: hvac, place_id: room-302, description: The air conditioner blows warm air.}
+      responses:
+        '200':
+          description: Updated draft version
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+              example: {draft_id: draft-cedar-1, draft_version: 2, expires_at: '2026-12-03T00:09:00Z', category: hvac, place_id: room-302, description: The air conditioner blows warm air.}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/service-requests:
+    post:
+      operationId: confirmServiceRequest
+      description: Guest explicitly confirms a shown draft. Validate scope, version, expiry and active stay, then atomically commit the request and event. An authorized same-key replay returns the original result even after expiry. The same confirmed version with a new key also returns the linked request.
+      parameters: *writeOnce
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [draft_id, draft_version, confirmed]
+              properties:
+                draft_id: {type: string}
+                draft_version: {$ref: '#/components/schemas/Version'}
+                confirmed: {const: true}
+            example: {draft_id: draft-cedar-1, draft_version: 1, confirmed: true}
+      responses:
+        '201': &createdRequest
+          description: Committed request representation
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+              example: {id: sr-cedar-001, number: SR-001, url: /requests/sr-cedar-001, type: service, status: new, priority: high, version: 1, cycle: 1, updated_at: '2026-12-02T23:55:00Z', allowed_actions: []}
+        '200': *createdRequest
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+    get:
+      operationId: listServiceRequests
+      description: Reception sees the hotel queue, guests see owned requests, and technicians see assigned requests. Operational fields are role-projected.
+      parameters:
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/RequestStatus'}}
+        - {name: type, in: query, schema: {$ref: '#/components/schemas/RequestType'}}
+        - {name: assignee_id, in: query, schema: {type: string}}
+        - {name: overdue, in: query, schema: {$ref: '#/components/schemas/Milestone'}}
+      responses:
+        '200':
+          description: Authorized requests, ordered by priority and registration time
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/ServiceRequest'}
+              example: [{id: sr-cedar-001, number: SR-001, url: /requests/sr-cedar-001, type: service, status: new, priority: high, version: 1, cycle: 1, updated_at: '2026-12-02T23:55:00Z', allowed_actions: [assign, classify, comment, change_priority]}]
+        '401': *unauthorized
+        '403': *forbidden
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/service-requests/{id}:
+    parameters: *id
+    get:
+      operationId: getServiceRequest
+      description: The same scope and field projection as the list apply. Hidden and missing requests share the same response.
+      responses:
+        '200':
+          description: Authorized request details
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+              example: {id: sr-cedar-001, number: SR-001, url: /requests/sr-cedar-001, type: service, status: closed, priority: high, version: 5, cycle: 1, updated_at: '2026-12-03T01:20:00Z', public_comment: Cooling restored., allowed_actions: [request_reopen]}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '503': *unavailable
+  /api/v1/service-requests/{id}/transitions:
+    parameters: *id
+    post:
+      operationId: transitionServiceRequest
+      description: Server checks the actor, state, permissions and expected version. Assignee must be eligible in the same hotel. See the transition matrix.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Transition'}
+            example: {expected_version: 1, action: assign, assignee_id: tech-cedar}
+      responses:
+        '200':
+          description: Committed state and next version
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ServiceRequest'}
+              example: {id: sr-cedar-001, number: SR-001, url: /requests/sr-cedar-001, type: service, status: assigned, assignee_id: tech-cedar, priority: high, version: 2, cycle: 1, updated_at: '2026-12-03T00:05:00Z', allowed_actions: [assign, classify, comment, change_priority]}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/service-requests/{id}/reopen-requests:
+    parameters: *id
+    post:
+      operationId: requestReopen
+      description: Guest owner requests reopen once per cycle while resolved or closed. Same-key replay returns the original result. A new key for that cycle returns the conflict with a link visible to the owner.
+      parameters: *writeOnce
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cycle, comment]
+              properties:
+                cycle: {$ref: '#/components/schemas/Version'}
+                comment: {type: string, minLength: 1}
+            example: {cycle: 1, comment: 'The room warmed up again.'}
+      responses:
+        '201': &pendingReopen
+          description: Reopen request registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReopenRequest'}
+              example: {id: reopen-cedar-1, request_id: sr-cedar-001, cycle: 1, version: 1, status: pending}
+        '200': *pendingReopen
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/service-requests/{id}/reopen-requests/{request_id}:
+    parameters: &reopenIds [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/ReopenId'}]
+    get:
+      operationId: getReopenRequest
+      description: Available to the guest owner and reception for the same hotel.
+      responses:
+        '200':
+          description: Reopen request with the public reason when rejected
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReopenRequest'}
+              example: {id: reopen-cedar-1, request_id: sr-cedar-001, cycle: 1, version: 2, status: rejected, public_reason: The report concerns a different room. Please contact reception.}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '503': *unavailable
+  /api/v1/service-requests/{id}/reopen-requests/{request_id}/decision:
+    parameters: *reopenIds
+    post:
+      operationId: decideReopenRequest
+      description: Reception only. Accept atomically starts a new cycle and clears assignment. Reject preserves the request state.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expected_version, decision]
+              properties:
+                expected_version: {$ref: '#/components/schemas/Version'}
+                decision: {enum: [accept, reject]}
+                public_reason: {type: string, minLength: 1}
+              if:
+                properties:
+                  decision: {const: reject}
+              then:
+                required: [public_reason]
+            example: {expected_version: 1, decision: accept}
+      responses:
+        '200':
+          description: Decision committed
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReopenRequest'}
+              example: {id: reopen-cedar-1, request_id: sr-cedar-001, cycle: 1, version: 2, status: accepted}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/knowledge/imports:
+    post:
+      operationId: importKnowledge
+      description: Hotel admin only. Validate CSV FAQ or Markdown and return a preview. Current publication stays available if import fails.
+      parameters: *csrf
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, kind, language, visibility]
+              properties:
+                file: {type: string, format: binary}
+                kind: {enum: [faq_csv, document_markdown]}
+                language: {enum: [en, ru]}
+                visibility: {enum: [public, guest, staff]}
+            example: {file: "# Parking", kind: document_markdown, language: en, visibility: guest}
+      responses:
+        '201':
+          description: Preview version created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KnowledgeVersion'}
+              example: {id: parking-cedar-v2-en, version: 2, status: preview, preview: Parking}
+        '401': *unauthorized
+        '403': *forbidden
+        '422': *invalid
+        '503': *unavailable
+  /api/v1/knowledge/versions/{id}/publish:
+    parameters: *id
+    post:
+      operationId: publishKnowledge
+      description: Same-hotel admin publishes the version after the index is ready.
+      parameters: *csrf
+      responses:
+        '200':
+          description: Version published
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KnowledgeVersion'}
+              example: {id: parking-cedar-v2-en, version: 2, status: published}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '503': *unavailable
+  /api/v1/knowledge/versions/{id}/withdraw:
+    parameters: *id
+    post:
+      operationId: withdrawKnowledge
+      description: Same-hotel admin withdraws a version from new searches.
+      parameters: *csrf
+      responses:
+        '200':
+          description: Version withdrawn
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KnowledgeVersion'}
+              example: {id: parking-cedar-v2-en, version: 2, status: withdrawn}
+        '401': *unauthorized
+        '403': *forbidden
+        '404': *hidden
+        '409': *conflict
+        '503': *unavailable
+  /v1/reservations/{id}:
+    servers: &pmsServer [{url: 'http://pms:8000', description: Internal simulator}]
+    parameters: *id
+    get:
+      operationId: pmsGetReservation
+      description: Internal adapter only. The application authorizes guest ownership before the call. The simulator scopes the lookup to the trusted hotel supplied by the adapter.
+      security: &internal [{PmsService: []}]
+      parameters: &hotelHeader [{$ref: '#/components/parameters/Hotel'}]
+      responses:
+        '200':
+          description: Reservation and authoritative tariff conditions
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reservation'}
+              example: *reservation
+        '401': *unauthorized
+        '404': *hidden
+        '422': *invalid
+        '503': *unavailable
+  /v1/availability:
+    servers: *pmsServer
+    get:
+      operationId: pmsGetAvailability
+      security: *internal
+      description: Hotel-local dates. The end date is excluded from the set of nights.
+      parameters:
+        - $ref: '#/components/parameters/Hotel'
+        - {name: start_date, in: query, required: true, schema: {type: string, format: date}, example: '2026-12-05'}
+        - {name: end_date, in: query, required: true, schema: {type: string, format: date}, example: '2026-12-06'}
+      responses:
+        '200':
+          description: Availability for the entire interval by room category
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Availability'}
+              example: {hotel_id: hotel-cedar, start_date: '2026-12-05', end_date: '2026-12-06', categories: [{id: standard, name: Standard, available: true}]}
+        '401': *unauthorized
+        '404': *hidden
+        '422': *invalid
+        '503': *unavailable
+  /v1/extension-quotes:
+    servers: *pmsServer
+    post:
+      operationId: pmsQuoteExtension
+      description: Calculates an offer for an authorized active reservation. No reservation mutation. Start date is the current checkout date and end date is exclusive.
+      security: *internal
+      parameters: *hotelHeader
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id, start_date, end_date]
+              properties:
+                reservation_id: {type: string}
+                start_date: {type: string, format: date}
+                end_date: {type: string, format: date}
+            example: {reservation_id: res-cedar-1, start_date: '2026-12-05', end_date: '2026-12-06'}
+      responses:
+        '200':
+          description: Immutable quote with total, currency and lifetime
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Quote'}
+              example: {id: quote-cedar-1, hotel_id: hotel-cedar, reservation_id: res-cedar-1, start_date: '2026-12-05', end_date: '2026-12-06', total_minor: 42000, currency: ILS, calculated_at: '2026-12-02T23:55:00Z', expires_at: '2026-12-03T00:10:00Z'}
+        '401': *unauthorized
+        '404': *hidden
+        '409': *conflict
+        '422': *invalid
+        '503': *unavailable
+components:
+  securitySchemes:
+    Session: {type: apiKey, in: cookie, name: stayops_session}
+    PmsService: {type: http, scheme: bearer, description: Internal simulator service credential}
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string}}
+    ReopenId: {name: request_id, in: path, required: true, schema: {type: string}, description: Reopen request ID}
+    Csrf: {name: X-CSRF-Token, in: header, required: true, schema: {type: string, minLength: 1}}
+    ExistingSessionCsrf: {name: X-CSRF-Token, in: header, description: Required if starting a conversation with an existing session, schema: {type: string, minLength: 1}}
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: true, schema: {type: string, minLength: 1}, example: demo-confirm-001}
+    Hotel: {name: X-Hotel-Id, in: header, required: true, schema: {type: string}, example: hotel-cedar}
+  responses:
+    Unauthorized:
+      description: Missing, invalid or revoked credentials
+      content:
+        application/json:
+          schema: &error {$ref: '#/components/schemas/Error'}
+          example: {code: unauthorized, request_id: example-401}
+    Forbidden:
+      description: Action forbidden for the active role or CSRF validation failed
+      content:
+        application/json:
+          schema: *error
+          example: {code: forbidden, request_id: example-403}
+    Hidden:
+      description: Uniform response for a hidden or missing resource
+      content:
+        application/json:
+          schema: *error
+          example: {code: not_found, request_id: example-404}
+    Conflict:
+      description: Conflicting version, state, key, stay or availability
+      content:
+        application/json:
+          schema: *error
+          examples:
+            version: {value: {code: version_conflict, request_id: example-version}}
+            expiredDraft: {value: {code: draft_expired, request_id: example-expiry}}
+            replacedDraft: {value: {code: draft_replaced, request_id: example-draft-version}}
+            keyMismatch: {value: {code: idempotency_mismatch, request_id: example-key}}
+            reopenExists: {value: {code: reopen_already_exists, request_id: example-reopen, resource_url: /api/v1/service-requests/sr-cedar-001/reopen-requests/reopen-cedar-1}}
+            unavailableDates: {value: {code: dates_unavailable, request_id: example-dates}}
+    Invalid:
+      description: Request shape or field validation failed
+      content:
+        application/json:
+          schema: *error
+          example: {code: validation_error, request_id: example-422}
+    RateLimited:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema: {type: integer, minimum: 0}
+          example: 30
+      content:
+        application/json:
+          schema: *error
+          example: {code: rate_limited, request_id: example-429}
+    Unavailable:
+      description: Service or required dependency temporarily unavailable
+      content:
+        application/json:
+          schema: *error
+          example: {code: dependency_unavailable, request_id: example-503}
+  schemas:
+    Error:
+      type: object
+      required: [code, request_id]
+      properties:
+        code: {type: string}
+        request_id: {type: string}
+        resource_url: {type: string, format: uri-reference, description: Only present for an authorized viewer}
+    Role: {type: string, enum: [visitor, guest, reception, technician, admin]}
+    Version: {type: integer, minimum: 1}
+    Currency: {type: string, pattern: '^[A-Z]{3}$'}
+    Priority: {type: string, enum: [normal, high, urgent]}
+    RequestType: {type: string, enum: [service, escalation]}
+    RequestStatus: {type: string, enum: [new, assigned, in_progress, resolved, closed]}
+    Milestone: {type: string, enum: [assign, start, resolve]}
+    TransitionAction: {type: string, enum: [assign, accept, resolve, close, reopen, change_priority, comment, classify]}
+    MessageResult:
+      type: object
+      required: [status, sources, request_id]
+      anyOf:
+        - required: [message]
+        - required: [next_action]
+      properties:
+        status: {enum: [answered, clarification, draft, handoff, unavailable, staff_handling]}
+        message: {type: string}
+        next_action: {enum: [clarify, choose_reservation, confirm_draft, offer_handoff, retry_pms, wait_for_staff]}
+        draft: {$ref: '#/components/schemas/Draft'}
+        sources:
+          type: array
+          items:
+            type: object
+            required: [id, version, url]
+            properties:
+              id: {type: string}
+              version: {$ref: '#/components/schemas/Version'}
+              url: {type: string, format: uri-reference}
+        request_id: {type: string}
+      if: {properties: {status: {const: draft}}}
+      then: {required: [draft, next_action], properties: {next_action: {const: confirm_draft}}}
+    DraftDetails:
+      type: object
+      required: [category, place_id, description]
+      properties:
+        category: {type: [string, 'null']}
+        place_id: {type: [string, 'null']}
+        description: {type: string, minLength: 1}
+    Draft:
+      allOf:
+        - $ref: '#/components/schemas/DraftDetails'
+        - type: object
+          required: [draft_id, draft_version, expires_at]
+          properties:
+            draft_id: {type: string}
+            draft_version: {$ref: '#/components/schemas/Version'}
+            expires_at: {type: string, format: date-time}
+    Transition:
+      type: object
+      required: [expected_version, action]
+      properties:
+        expected_version: {$ref: '#/components/schemas/Version'}
+        action: {$ref: '#/components/schemas/TransitionAction'}
+        assignee_id: {type: string, minLength: 1}
+        result: {type: string, minLength: 1}
+        reason: {type: string, minLength: 1}
+        priority: {$ref: '#/components/schemas/Priority'}
+        public_comment: {type: string, minLength: 1}
+        staff_comment: {type: string, minLength: 1}
+        category: {type: [string, 'null']}
+        place_id: {type: [string, 'null']}
+      allOf:
+        - if: {properties: {action: {const: assign}}}
+          then: {required: [assignee_id]}
+        - if: {properties: {action: {const: resolve}}}
+          then: {required: [result]}
+        - if: {properties: {action: {const: reopen}}}
+          then: {required: [reason]}
+        - if: {properties: {action: {const: change_priority}}}
+          then: {required: [reason, priority]}
+        - if: {properties: {action: {const: comment}}}
+          then: {anyOf: [{required: [public_comment]}, {required: [staff_comment]}]}
+        - if: {properties: {action: {const: classify}}}
+          then: {anyOf: [{required: [category]}, {required: [place_id]}]}
+    ServiceRequest:
+      type: object
+      required: [id, number, url, type, status, priority, version, cycle, updated_at, allowed_actions]
+      properties:
+        id: {type: string}
+        number: {type: string}
+        url: {type: string, format: uri-reference}
+        type: {$ref: '#/components/schemas/RequestType'}
+        status: {$ref: '#/components/schemas/RequestStatus'}
+        priority: {$ref: '#/components/schemas/Priority'}
+        version: {$ref: '#/components/schemas/Version'}
+        cycle: {$ref: '#/components/schemas/Version'}
+        updated_at: {type: string, format: date-time}
+        public_comment: {type: string}
+        description: {type: string}
+        category: {type: [string, 'null']}
+        place_id: {type: [string, 'null']}
+        assignee_id: {type: [string, 'null'], description: Staff projection}
+        staff_comments: {type: array, items: {type: string}, description: Authorized staff only}
+        related_request_ids: {type: array, items: {type: string}, description: Same-hotel reception view through complaint grouping}
+        overdue: {type: array, items: {$ref: '#/components/schemas/Milestone'}, description: Staff projection}
+        allowed_actions: {type: array, items: {type: string}}
+    ReopenRequest:
+      type: object
+      required: [id, request_id, cycle, version, status]
+      properties:
+        id: {type: string}
+        request_id: {type: string, description: Parent service request ID}
+        cycle: {$ref: '#/components/schemas/Version'}
+        version: {$ref: '#/components/schemas/Version'}
+        status: {enum: [pending, accepted, rejected]}
+        public_reason: {type: string, minLength: 1}
+      if: {properties: {status: {const: rejected}}}
+      then: {required: [public_reason]}
+    KnowledgeVersion:
+      type: object
+      required: [id, version, status]
+      properties:
+        id: {type: string}
+        version: {$ref: '#/components/schemas/Version'}
+        status: {enum: [preview, published, withdrawn]}
+        preview: {type: string}
+    Reservation:
+      type: object
+      required: [id, hotel_id, room_type_id, status, check_in, check_out, hotel_timezone, rate_plan_id, currency]
+      properties:
+        id: {type: string}
+        hotel_id: {type: string}
+        room_type_id: {type: string}
+        place_id: {type: [string, 'null']}
+        status: {enum: [confirmed, in_house, checked_out, cancelled]}
+        check_in: {type: string, format: date}
+        check_out: {type: string, format: date}
+        hotel_timezone: {type: string, description: IANA zone used for hotel-local interpretation}
+        rate_plan_id: {type: string}
+        cancellation_deadline: {type: string, format: date-time, description: Offset represents local hotel time}
+        cancellation_fee_minor: {type: integer, minimum: 0}
+        currency: {$ref: '#/components/schemas/Currency'}
+    Availability:
+      type: object
+      required: [hotel_id, start_date, end_date, categories]
+      properties:
+        hotel_id: {type: string}
+        start_date: {type: string, format: date}
+        end_date: {type: string, format: date}
+        categories:
+          type: array
+          items:
+            type: object
+            required: [id, name, available]
+            properties:
+              id: {type: string}
+              name: {type: string}
+              available: {type: boolean}
+    Quote:
+      type: object
+      required: [id, hotel_id, reservation_id, start_date, end_date, total_minor, currency, calculated_at, expires_at]
+      properties:
+        id: {type: string}
+        hotel_id: {type: string}
+        reservation_id: {type: string}
+        start_date: {type: string, format: date}
+        end_date: {type: string, format: date}
+        total_minor: {type: integer, minimum: 0}
+        currency: {$ref: '#/components/schemas/Currency'}
+        calculated_at: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time}

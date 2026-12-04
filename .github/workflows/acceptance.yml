@@ -1,0 +1,78 @@
+name: MVP acceptance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: Acceptance (${{ matrix.suite }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [business, integrity]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: stayops
+          POSTGRES_PASSWORD: acceptance-only
+          POSTGRES_DB: stayops_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U stayops -d stayops_test"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      STAYOPS_TEST_DATABASE_URL: postgresql+psycopg://stayops:acceptance-only@127.0.0.1:5432/stayops_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: A/B/C evaluation lab
+        if: matrix.suite == 'business'
+        run: python -m acceptance.evaluation_lab run --repeats 1 --output evaluation-lab
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite == 'business'
+        with:
+          name: stage8-evaluation-lab
+          path: evaluation-lab/
+      - run: python -m acceptance.run_suite ${{ matrix.suite }} --output acceptance-results
+      - name: Controlled extension regression
+        if: matrix.suite == 'integrity'
+        run: python -m pytest -q tests/test_extensions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-${{ matrix.suite }}
+          path: acceptance-results/
+
+  coverage:
+    name: Requirements coverage
+    needs: acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: acceptance-*
+          merge-multiple: true
+          path: acceptance-results/
+      - run: python -m acceptance.coverage acceptance-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requirements-coverage
+          path: acceptance-results/coverage.json

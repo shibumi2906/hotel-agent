@@ -1,0 +1,21 @@
+{
+  "migration": "0007_controlled_extensions",
+  "hotels": 2,
+  "users": 10,
+  "memberships": 10,
+  "reservation_links": 3,
+  "knowledge_versions": 5,
+  "request": {
+    "number": "SR-0001",
+    "status": "closed",
+    "public_comment": "Cooling restored and verified at the thermostat."
+  },
+  "request_events": [
+    "register",
+    "assign",
+    "accept",
+    "resolve",
+    "close"
+  ],
+  "repeat_seed_preserved_demo_data": true
+}

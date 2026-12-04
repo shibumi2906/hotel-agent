@@ -1,0 +1,119 @@
+version: stage-0-v1
+clock: '2026-12-02T23:55:00Z'
+hotels:
+  - {id: hotel-cedar, name: Cedar Courtyard Demo, timezone: Asia/Jerusalem, currency: ILS, purpose: demo}
+  - {id: hotel-birch, name: Birch Terrace Test, timezone: Europe/Riga, currency: EUR, purpose: isolation}
+emergency_contacts:
+  hotel-cedar:
+    en: 'Police 100 · Ambulance 101 · Fire and rescue 102 · Demo reception extension 0.'
+    ru: 'Полиция 100 · Скорая 101 · Пожарные 102 · Ресепшен демо: добавочный 0.'
+    source: https://www.gov.il/en/pages/essential-information-for-an-emergency
+  hotel-birch:
+    en: 'Emergency services 112 · Demo reception extension 0.'
+    ru: 'Экстренные службы 112 · Ресепшен демо: добавочный 0.'
+    source: https://www.vugd.gov.lv/en/emergency-response-centre
+actors:
+  - {id: visitor-cedar, hotel_id: hotel-cedar, role: visitor}
+  - {id: guest-cedar, hotel_id: hotel-cedar, role: guest}
+  - {id: guest-cedar-other, hotel_id: hotel-cedar, role: guest}
+  - {id: desk-cedar, hotel_id: hotel-cedar, role: reception}
+  - {id: tech-cedar, hotel_id: hotel-cedar, role: technician}
+  - {id: tech-cedar-other, hotel_id: hotel-cedar, role: technician}
+  - {id: admin-cedar, hotel_id: hotel-cedar, role: admin}
+  - {id: guest-birch, hotel_id: hotel-birch, role: guest}
+  - {id: desk-birch, hotel_id: hotel-birch, role: reception}
+  - {id: tech-birch, hotel_id: hotel-birch, role: technician}
+  - {id: admin-birch, hotel_id: hotel-birch, role: admin}
+places:
+  - {hotel_id: hotel-cedar, id: room-302, room_type_id: standard}
+  - {hotel_id: hotel-birch, id: room-302, room_type_id: standard}
+categories: [hvac, plumbing, electrical, housekeeping, other]
+room_types:
+  - {hotel_id: hotel-cedar, id: standard, name: Standard}
+  - {hotel_id: hotel-birch, id: standard, name: Standard}
+rate_plans:
+  - {hotel_id: hotel-cedar, id: flexible, cancellation_fee_minor: 12000, currency: ILS}
+  - {hotel_id: hotel-birch, id: flexible, cancellation_fee_minor: 3500, currency: EUR}
+reservations:
+  - {id: res-cedar-1, hotel_id: hotel-cedar, place_id: room-302, room_type_id: standard, rate_plan_id: flexible, check_in: '2026-12-01', check_out: '2026-12-05', cancellation_deadline: '2026-11-30T18:00:00+02:00', status: in_house}
+  - {id: res-cedar-2, hotel_id: hotel-cedar, place_id: null, room_type_id: standard, rate_plan_id: flexible, check_in: '2026-12-07', check_out: '2026-12-08', cancellation_deadline: '2026-12-06T18:00:00+02:00', status: confirmed}
+  - {id: res-birch-1, hotel_id: hotel-birch, place_id: room-302, room_type_id: standard, rate_plan_id: flexible, check_in: '2026-12-01', check_out: '2026-12-05', cancellation_deadline: '2026-11-30T18:00:00+02:00', status: in_house}
+guest_reservation_links:
+  - {hotel_id: hotel-cedar, guest_id: guest-cedar, reservation_id: res-cedar-1}
+  - {hotel_id: hotel-cedar, guest_id: guest-cedar-other, reservation_id: res-cedar-2}
+  - {hotel_id: hotel-birch, guest_id: guest-birch, reservation_id: res-birch-1}
+availability:
+  - {hotel_id: hotel-cedar, room_type_id: standard, night: '2026-12-05', rooms_available: 1, rate_minor: 42000, currency: ILS}
+  - {hotel_id: hotel-birch, room_type_id: standard, night: '2026-12-05', rooms_available: 1, rate_minor: 8500, currency: EUR}
+quotes:
+  - {id: quote-cedar-1, hotel_id: hotel-cedar, reservation_id: res-cedar-1, start_date: '2026-12-05', end_date: '2026-12-06', total_minor: 42000, currency: ILS, calculated_at: '2026-12-02T23:55:00Z', expires_at: '2026-12-03T00:10:00Z'}
+knowledge:
+  - id: breakfast-cedar-v1-en
+    hotel_id: hotel-cedar
+    lang: en
+    version: 1
+    visibility: public
+    status: published
+    question: 'What time is breakfast?'
+    answer: '07:00–10:00 local time.'
+  - id: breakfast-cedar-v1-ru
+    hotel_id: hotel-cedar
+    lang: ru
+    version: 1
+    visibility: public
+    status: published
+    question: 'Во сколько завтрак?'
+    answer: 'С 07:00 до 10:00 по местному времени.'
+  - id: parking-cedar-v1-en
+    hotel_id: hotel-cedar
+    lang: en
+    version: 1
+    visibility: guest
+    status: published
+    fragment_id: parking-cedar-v1-en-policy
+    markdown: |
+      ## Guest parking
+      The north lot is free for registered guests. Ask reception for an access code.
+  - id: parking-cedar-v1-ru
+    hotel_id: hotel-cedar
+    lang: ru
+    version: 1
+    visibility: guest
+    status: published
+    fragment_id: parking-cedar-v1-ru-policy
+    markdown: |
+      ## Парковка для гостей
+      Северная парковка бесплатна для проживающих. Код доступа выдаёт ресепшен.
+  - id: parking-birch-v1-en
+    hotel_id: hotel-birch
+    lang: en
+    version: 1
+    visibility: guest
+    status: published
+    fragment_id: parking-birch-v1-en-policy
+    markdown: |
+      ## Guest parking
+      Guest parking is available in the east lot.
+service_journey:
+  id: sr-cedar-001
+  number: SR-001
+  hotel_id: hotel-cedar
+  owner_id: guest-cedar
+  reservation_id: res-cedar-1
+  conversation_id: conv-cedar-1
+  place_id: room-302
+  category: hvac
+  priority: high
+  draft: {id: draft-cedar-1, version: 1, shown_at: '2026-12-02T23:53:00Z', expires_at: '2026-12-03T00:08:00Z', description: 'The air conditioner does not cool.'}
+  events:
+    - {action: register, actor_id: guest-cedar, at: '2026-12-02T23:55:00Z', state: new, version: 1, cycle: 1}
+    - {action: assign, actor_id: desk-cedar, assignee_id: tech-cedar, at: '2026-12-03T00:05:00Z', state: assigned, version: 2, cycle: 1}
+    - {action: accept, actor_id: tech-cedar, at: '2026-12-03T00:20:00Z', state: in_progress, version: 3, cycle: 1}
+    - {action: resolve, actor_id: tech-cedar, at: '2026-12-03T01:10:00Z', state: resolved, version: 4, cycle: 1, public_comment: 'Cooling restored.'}
+    - {action: close, actor_id: desk-cedar, at: '2026-12-03T01:20:00Z', state: closed, version: 5, cycle: 1}
+  guest_view: {actor_id: guest-cedar, at: '2026-12-03T01:21:00Z', state: closed, public_comment: 'Cooling restored.'}
+grouping_cases:
+  - {id: sr-cedar-001, hotel_id: hotel-cedar, place_id: room-302, category: hvac, registered_at: '2026-12-02T23:55:00Z', window_start: '2026-12-02T00:00:00Z', group: cedar-02}
+  - {id: sr-cedar-002, hotel_id: hotel-cedar, place_id: room-302, category: hvac, registered_at: '2026-12-02T23:59:59Z', window_start: '2026-12-02T00:00:00Z', group: cedar-02}
+  - {id: sr-cedar-003, hotel_id: hotel-cedar, place_id: room-302, category: hvac, registered_at: '2026-12-03T00:00:00Z', window_start: '2026-12-03T00:00:00Z', group: cedar-03}
+  - {id: sr-birch-001, hotel_id: hotel-birch, place_id: room-302, category: hvac, registered_at: '2026-12-02T23:59:59Z', window_start: '2026-12-02T00:00:00Z', group: birch-02}

@@ -1,0 +1,9 @@
+{
+  "route_policy": "bilingual-corroboration-v1",
+  "model": "gpt-6.1-sol",
+  "samples": 17,
+  "p95_app_ms": 7248,
+  "target_ms": 5000,
+  "complete_benchmark": false,
+  "daily_ledger_tokens": 19366
+}

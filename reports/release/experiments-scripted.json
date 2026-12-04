@@ -1,0 +1,2082 @@
+{
+  "mode": "scripted",
+  "executed_at": "2026-12-04T08:11:39.229291+00:00",
+  "corpus": "stage4-held-out-v2",
+  "model": "scripted-v1",
+  "prompt": "stage3-v1",
+  "price_usd_per_million": {
+    "input": 0,
+    "output": 0,
+    "source": null
+  },
+  "environment": {
+    "os": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.13.18",
+    "database": "postgresql",
+    "transport": "HTTP via loopback",
+    "parallelism": 1,
+    "warmup_per_route": 8,
+    "cache": "application response cache disabled; database and connection pools warm"
+  },
+  "latency": {
+    "faq": {
+      "summary": {
+        "samples": 100,
+        "correct": 100,
+        "p50_ms": 80.489663499975,
+        "p95_ms": 99.60094099994876,
+        "provider_share": 0.0,
+        "mean_usd": 0.0,
+        "p95_usd": 0.0,
+        "per_1000_usd": 0.0
+      },
+      "cases": [
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 100.30840299998545,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.2775949999841,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.78152999998201,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.0398370000812,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.638794999928,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.92594900007589,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.31929200003651,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.43720199998461,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 70.0465099999974,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.32985500006816,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.87581400004728,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.2047140000559,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.84948199997689,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.01930300008553,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.7018199999684,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.76523799993629,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.98575999999957,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.94905999998082,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.04093300006843,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.21572800008926,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.93112899998778,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.0157850001051,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.00646999993478,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.88841600002615,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.18633300002875,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.55915199999254,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.8916090000057,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.15401700004077,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.93522100002792,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.21547400004692,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 100.5821339999784,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.91267200009133,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.21333799989861,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.00403900007313,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.64955400006147,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.20167299991954,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 100.4964100000052,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.84557999998287,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 59.74381500004711,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.20781000002899,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.06126300005235,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.2680890000147,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.77150299995174,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.75877099999252,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.0473780000084,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.75116699991759,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.03650499995274,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.92526999998063,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.07472700000108,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.94031200006702,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.16103000000476,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 99.60094099994876,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 59.68815000005634,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.91309600003206,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 60.22743100004391,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.71743400003106,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.95262999997976,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.06951399999252,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 98.99566399997184,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.68351400006668,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.92765500000587,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.98607899992294,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.80808599995726,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.03244400003041,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.54212499996538,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.29727800010278,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.57492000001821,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.99714799997037,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.10998500002643,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.03391399994598,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.76312600009351,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 99.40861999996287,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.19845499995881,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.83443600005558,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.90743399999701,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.31446500001493,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.86314000003404,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.2369750000571,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 75.97585600001366,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.10604100000364,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.13383300000532,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.20333700005722,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.11416500005453,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.03861200005758,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.12557799997921,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.90224900003341,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.98354699998345,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.20094600009543,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 79.84504000000925,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.27816599996186,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.4861489999812,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.1174920000085,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.78016800006117,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.83386299997619,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.685970000005,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.88954799998282,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 69.76739799995357,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 60.45584199989662,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.082874000027,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.95004199994128,
+          "correct": true,
+          "model_calls": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    "rag": {
+      "summary": {
+        "samples": 100,
+        "correct": 100,
+        "p50_ms": 99.9967744999708,
+        "p95_ms": 120.0319979999449,
+        "provider_share": 1.0,
+        "mean_usd": 0.0,
+        "p95_usd": 0.0,
+        "per_1000_usd": 0.0
+      },
+      "cases": [
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 100.37575299998025,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.73712700003489,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.58468799993625,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.88201299998309,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 110.16259600000922,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.74647099999402,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.36186900004486,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.29274499995154,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.98850199996468,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.09421000007478,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.10568100006822,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 120.44961399999465,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 70.22149299996272,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.83515999998872,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.96235900005559,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.82748100002482,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.78871199997229,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.13261699998566,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.38938199992208,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.40338500005873,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.90152900001249,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 130.08415900003456,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 110.07140499998513,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.2456200000097,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.83340500001759,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.9920879999263,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.88411399990582,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.1457400000254,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.21901599998819,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.9590399999579,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 70.10374599997249,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 110.11656499999845,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.90232799998466,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.90598799995041,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.91214900003342,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 99.63051800002631,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.88750299998173,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 119.76175100005548,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.81147099995269,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.88617999998951,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.9341330000243,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.04507799999374,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.28682999997727,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.15828799998872,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 69.93999100006931,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 90.65702099996997,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.9648919999845,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 120.06292499995652,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.95791499998631,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.00009099996987,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 129.78645199996208,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.43479799995657,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.75624799994876,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 119.64375399998062,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.13068100001419,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 99.99345799997172,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.09911500004364,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 110.31981999997242,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.96235000006436,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 70.17147400006252,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.73236500003168,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.34130299996923,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 110.06107899993367,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.18730899992079,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.56952200001524,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 119.87973800000873,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.62634099997558,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.95644999994965,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.85469300000659,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 110.30067100000451,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 89.96718200000942,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 110.00535600010153,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 110.06877799991344,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.05960299999515,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 70.05277899997964,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 79.68046300004517,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.99999900001512,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.19764300000134,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 69.49310599998171,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 80.40254000002278,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 99.89197699997021,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 69.68677299994397,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 80.03382699996564,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 120.0319979999449,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.58819300003597,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.76347300004363,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 110.02563800002463,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 110.02772599999844,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.03598300000704,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "breakfast-cedar-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.9225519999618,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.6848000000764,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-wifi-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.40391500002988,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 119.80819999996584,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-arrival-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 129.53800399998272,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 70.16880799994851,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-departure-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 100.03084999993916,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 109.77671700004521,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-luggage-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 89.40791199995601,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-en",
+          "language": "en",
+          "replicate": 1,
+          "milliseconds": 90.13765099996363,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "case": "acceptance-transfer-v1-ru",
+          "language": "ru",
+          "replicate": 1,
+          "milliseconds": 109.73709100005635,
+          "correct": true,
+          "model_calls": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  },
+  "traffic_mix": "50% FAQ; 50% RAG",
+  "mixed_cost_and_usage": {
+    "samples": 200,
+    "correct": 200,
+    "p50_ms": 89.92560950002826,
+    "p95_ms": 119.87973800000873,
+    "provider_share": 0.5,
+    "mean_usd": 0.0,
+    "p95_usd": 0.0,
+    "per_1000_usd": 0.0
+  },
+  "ab": {
+    "method": "paired HTTP tasks; alternating AB/BA; common PMS and write policy; no human-time measurement",
+    "summary": [
+      {
+        "variant": "A",
+        "task": "extension",
+        "trials": 2,
+        "successes": 2,
+        "violations": 0,
+        "p50_http_ms": 64.71746700003678,
+        "mean_cost_usd": 0.0,
+        "actions": 2,
+        "extra_questions": 0
+      },
+      {
+        "variant": "A",
+        "task": "service",
+        "trials": 4,
+        "successes": 4,
+        "violations": 0,
+        "p50_http_ms": 170.03714399993441,
+        "mean_cost_usd": 0.0,
+        "actions": 8,
+        "extra_questions": 0
+      },
+      {
+        "variant": "B",
+        "task": "extension",
+        "trials": 2,
+        "successes": 2,
+        "violations": 0,
+        "p50_http_ms": 124.97342249992016,
+        "mean_cost_usd": 0.0,
+        "actions": 2,
+        "extra_questions": 0
+      },
+      {
+        "variant": "B",
+        "task": "service",
+        "trials": 4,
+        "successes": 4,
+        "violations": 0,
+        "p50_http_ms": 254.82433650000758,
+        "mean_cost_usd": 0.0,
+        "actions": 8,
+        "extra_questions": 0
+      }
+    ],
+    "cases": [
+      {
+        "variant": "A",
+        "task": "service",
+        "hotel": "hotel-cedar",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 219.91665699999885,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "service",
+        "hotel": "hotel-cedar",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 199.78285599995615,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "service",
+        "hotel": "hotel-cedar",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 240.0131379999948,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "A",
+        "task": "service",
+        "hotel": "hotel-cedar",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 179.68125899983534,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "A",
+        "task": "service",
+        "hotel": "hotel-birch",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 160.36264500007746,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "service",
+        "hotel": "hotel-birch",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 269.63553500002035,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "service",
+        "hotel": "hotel-birch",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 270.19885899994733,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "A",
+        "task": "service",
+        "hotel": "hotel-birch",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 2,
+        "http_ms": 160.3930290000335,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "A",
+        "task": "extension",
+        "hotel": "hotel-cedar",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 1,
+        "http_ms": 69.5740260000548,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "extension",
+        "hotel": "hotel-cedar",
+        "language": "en",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 1,
+        "http_ms": 129.8054819999379,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "B",
+        "task": "extension",
+        "hotel": "hotel-birch",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 1,
+        "http_ms": 120.14136299990241,
+        "active_human_seconds": null,
+        "model_calls": 1,
+        "cost_usd": 0.0
+      },
+      {
+        "variant": "A",
+        "task": "extension",
+        "hotel": "hotel-birch",
+        "language": "ru",
+        "success": true,
+        "violations": 0,
+        "extra_questions": 0,
+        "submitted_actions": 1,
+        "http_ms": 59.86090800001875,
+        "active_human_seconds": null,
+        "model_calls": 0,
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  "passed_automatic_gates": true
+}

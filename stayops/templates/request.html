@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ item.number }} · StayOps Core</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+  <script src="/static/requests.js" defer></script>
+</head>
+<body>
+<main id="request-detail" data-id="{{ item.id }}" data-timezone="{{ timezone }}" data-csrf="{{ actor.csrf_token }}">
+  <header><h1>{{ item.number }}</h1><a href="/">Back to portal</a></header>
+  <p id="status" role="status" aria-live="polite" hidden></p>
+  <section>
+    <h2>{{ 'Awaiting provider confirmation' if item.status == 'pending_reconciliation' else item.status.replace('_', ' ') | capitalize }}</h2>
+    {% if item.synchronization %}
+    {% if item.synchronization.state == 'stale' %}<p>Synchronization delayed.</p>{% endif %}
+    {% if item.synchronization.last_confirmed_at %}
+    <p>Last confirmed update <time datetime="{{ item.synchronization.last_confirmed_at }}">{{ item.synchronization.last_confirmed_at }}</time></p>
+    {% endif %}
+    {% if item.provider_ref %}<p>External ticket {{ item.provider_ref }}</p>{% endif %}
+    {% endif %}
+    <p>{{ item.description }}</p>
+    <p>{{ item.type | capitalize }} · {{ item.priority | capitalize }} priority{% if item.place_id %} · {{ item.place_id }}{% endif %}{% if item.category %} · {{ item.category }}{% endif %}</p>
+    {% if item.public_comment %}<p>{{ item.public_comment }}</p>{% endif %}
+    {% if item.assignee_id %}<p>Assigned to {{ item.assignee_id }}</p>{% endif %}
+    {% if item.deadlines %}
+    <h3>Cycle {{ item.cycle }} deadlines</h3>
+    <ul>{% for name, at in item.deadlines.items() %}
+      <li>{{ name | capitalize }} · <time datetime="{{ at }}">{{ at }}</time>{% if name in item.overdue %} · Overdue{% endif %}</li>
+    {% endfor %}</ul>
+    {% endif %}
+    {% if item.related_request_ids %}
+    <h3>Related complaints</h3>
+    <ul>{% for related in item.related_request_ids %}<li><a href="/requests/{{ related }}">Open related request {{ loop.index }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if item.staff_comments %}
+    <h3>Staff notes</h3><ul>{% for comment in item.staff_comments %}<li>{{ comment }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% if item.allowed_actions %}
+  <section>
+    <h2>Actions</h2>
+    {% for action in item.allowed_actions %}
+    <form class="request-action" data-action="{{ action }}" data-version="{{ item.version }}" data-cycle="{{ item.cycle }}">
+      {% if action == 'assign' %}
+      <label>Assignee <select name="assignee_id" required>{% for assignee in assignees %}<option>{{ assignee }}</option>{% endfor %}</select></label>
+      {% elif action == 'resolve' %}
+      <label>Resolution visible to guest <textarea name="result" maxlength="2000" required></textarea></label>
+      {% elif action == 'reopen' %}
+      <label>Reason for reopening <textarea name="reason" maxlength="2000" required></textarea></label>
+      {% elif action == 'request_reopen' %}
+      <label>What problem remains? <textarea name="comment" maxlength="2000" required></textarea></label>
+      {% elif action == 'comment' %}
+      {% if actor.role == 'reception' %}<label>Public comment <textarea name="public_comment" maxlength="2000"></textarea></label>{% endif %}
+      <label>Staff note <textarea name="staff_comment" maxlength="2000"></textarea></label>
+      {% elif action == 'classify' %}
+      <label>Category <select name="category"><option value="">Unclassified</option>{% for category in categories %}<option{% if category == item.category %} selected{% endif %}>{{ category }}</option>{% endfor %}</select></label>
+      <label>Place <select name="place_id"><option value="">Unknown</option>{% for place in places %}<option{% if place == item.place_id %} selected{% endif %}>{{ place }}</option>{% endfor %}</select></label>
+      {% elif action == 'change_priority' %}
+      <label>Priority <select name="priority">{% for priority in ['normal', 'high', 'urgent'] %}<option{% if priority == item.priority %} selected{% endif %}>{{ priority }}</option>{% endfor %}</select></label>
+      <label>Reason for priority change <input name="reason" maxlength="2000" required></label>
+      {% endif %}
+      <button type="submit">{{ action.replace('_', ' ') | capitalize }}</button>
+    </form>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if item.reopen_requests %}
+  <section>
+    <h2>Reopen requests</h2>
+    {% for reopen in item.reopen_requests %}
+    <p>Cycle {{ reopen.cycle }} · {{ reopen.status | capitalize }} · {{ reopen.comment }}{% if reopen.public_reason %} · {{ reopen.public_reason }}{% endif %}</p>
+    {% if actor.role == 'reception' and reopen.status == 'pending' %}
+    <form class="reopen-decision" data-id="{{ reopen.id }}" data-version="{{ reopen.version }}">
+      <label>Decision <select name="decision"><option value="accept">Accept</option><option value="reject">Reject</option></select></label>
+      <label>Public reason for rejection <input name="public_reason" maxlength="2000"></label><button type="submit">Save decision</button>
+    </form>
+    {% endif %}
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if item.handoff %}
+  <section id="reception-dialog" data-user="{{ actor.user_id }}">
+    <h2>Guest conversation</h2>
+    <p>{{ item.handoff.reason }}</p>
+    {% if item.handoff.facts.reservation_id %}<p>{{ item.handoff.facts.reservation_id }} · {{ item.handoff.facts.place_id }}</p>{% endif %}
+    <div id="reception-history" aria-live="polite"></div>
+    <form id="reception-control"><button type="submit" disabled>Take over conversation</button></form>
+    <form id="reception-reply" hidden>
+      <label>Reply to guest <textarea name="text" maxlength="2000" required></textarea></label><button type="submit">Send reply</button>
+    </form>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

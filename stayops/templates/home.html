@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayOps Core</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/site.js" defer></script>
+  <script src="/static/requests.js" defer></script>
+  <script src="/static/extensions.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{ hotel.name if hotel else "StayOps Core" }}</h1>
+      {% if session %}
+      <form id="logout" data-csrf="{{ session.csrf_token }}">
+        <button type="submit" class="secondary">Sign out</button>
+      </form>
+      {% endif %}
+    </header>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    {% if not session %}
+    <section>
+      <h2>Guest sign-in</h2>
+      <form id="login" method="post">
+        <label>Hotel
+          <select name="hotel_id" required>
+            {% for property in hotels %}
+            <option value="{{ property.id }}"{% if property.id == "hotel-cedar" %} selected{% endif %}>{{ property.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Username <input name="username" autocomplete="username" maxlength="64" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+    <section>
+      <h2>Room availability</h2>
+      <form id="availability">
+        <label>Hotel
+          <select name="hotel_id" required>
+            {% for property in hotels %}
+            <option value="{{ property.id }}"{% if property.id == "hotel-cedar" %} selected{% endif %}>{{ property.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Check-in <input name="start_date" type="date" required></label>
+        <label>Check-out <input name="end_date" type="date" required></label>
+        <button type="submit">Check availability</button>
+      </form>
+      <ul id="availability-results" aria-live="polite"></ul>
+    </section>
+    {% elif session.role == "guest" %}
+    <section>
+      <h2>Your reservations</h2>
+      <div id="reservations" aria-live="polite">Loading reservations…</div>
+    </section>
+    <section id="extension" hidden>
+      <h2>Estimate an extension</h2>
+      <form id="quote" method="post" data-csrf="{{ session.csrf_token }}">
+        <label>Reservation <select name="reservation_id" required></select></label>
+        <label>Current checkout <input name="start_date" type="date" readonly></label>
+        <label>New checkout <input name="end_date" type="date" required></label>
+        <button type="submit">Get estimate</button>
+      </form>
+    </section>
+    <section>
+      <h2>Experimental extension assistant</h2>
+      <form id="extension-agent" data-csrf="{{ session.csrf_token }}">
+        <label>Extension request <textarea name="question" rows="2" maxlength="1000" required
+          placeholder="Can I extend my stay to 2026-12-06?"></textarea></label>
+        <button type="submit">Get assisted estimate</button>
+      </form>
+      <p id="extension-agent-result" role="status"></p>
+    </section>
+    <section id="service-form" hidden>
+      <h2>Report a room issue</h2>
+      <form id="service-draft" data-csrf="{{ session.csrf_token }}">
+        <label>Active stay <select name="reservation_id" required></select></label>
+        <label>Category
+          <select name="category">
+            <option value="">Needs classification</option><option value="hvac">Air conditioning or heating</option>
+            <option value="plumbing">Plumbing</option><option value="electrical">Electrical</option>
+            <option value="housekeeping">Housekeeping</option><option value="other">Other</option>
+          </select>
+        </label>
+        <label>Issue <textarea name="description" rows="3" maxlength="2000" required></textarea></label>
+        <button type="submit">Review draft</button>
+      </form>
+      <div id="service-review" aria-live="polite"></div>
+    </section>
+    {% else %}
+    <section>
+      <h2>Staff sign-in</h2>
+      <p>Signed in as {{ session.role }}.</p>
+    </section>
+    {% endif %}
+    {% if session and session.role in ["guest", "reception"] %}
+    <section id="extension-operations" data-timezone="{{ hotel.timezone }}" data-csrf="{{ session.csrf_token }}">
+      <h2>{{ "Extension approvals" if session.role == "reception" else "Your extension requests" }}</h2>
+      <form id="extension-refresh"><button type="submit">Refresh extensions</button></form>
+      <ul id="extension-results" aria-live="polite"></ul>
+    </section>
+    {% endif %}
+    {% if session and session.role in ["guest", "reception", "technician"] %}
+    <section id="request-list" data-timezone="{{ hotel.timezone }}">
+      <h2>{{ "Reception queue" if session.role == "reception" else "Your service requests" }}</h2>
+      <form id="request-filters">
+        {% if session.role == "reception" %}
+        <label>Status <select name="status"><option value="">All</option><option value="new">New</option>
+          <option value="assigned">Assigned</option><option value="in_progress">In progress</option>
+          <option value="resolved">Resolved</option><option value="closed">Closed</option></select></label>
+        <label>Type <select name="type"><option value="">All</option><option value="service">Service</option>
+          <option value="escalation">Escalation</option></select></label>
+        <label>Assignee <input name="assignee_id"></label>
+        <label>Overdue <select name="overdue"><option value="">Any</option><option value="assign">Assignment</option>
+          <option value="start">Start</option><option value="resolve">Resolution</option></select></label>
+        {% endif %}
+        <button type="submit">Refresh requests</button>
+      </form>
+      <ul id="request-results" aria-live="polite"></ul>
+    </section>
+    {% endif %}
+    {% if not session or session.role == "guest" %}
+    <section>
+      <h2>Hotel assistant</h2>
+      <div id="chat-messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+      <form id="chat" method="post" data-csrf="{{ chat_actor.csrf_token if chat_actor else '' }}">
+        <label>Hotel
+          {% if chat_actor %}
+          <input type="hidden" name="hotel_id" value="{{ chat_actor.hotel_id }}">
+          {{ hotel.name if hotel else chat_actor.hotel_id }}
+          {% else %}
+          <select name="hotel_id" required>
+            {% for property in hotels %}
+            <option value="{{ property.id }}"{% if property.id == "hotel-cedar" %} selected{% endif %}>{{ property.name }}</option>
+            {% endfor %}
+          </select>
+          {% endif %}
+        </label>
+        <label>Message <textarea name="text" rows="3" maxlength="1000" required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    {% endif %}
+    {% if session and session.role == "admin" %}
+    <section>
+      <h2>Knowledge sources</h2>
+      <form id="knowledge-import" method="post" enctype="multipart/form-data" data-csrf="{{ session.csrf_token }}">
+        <label>Source <input type="file" name="file" accept=".csv,.md" required></label>
+        <label>Source ID <input name="source_key" maxlength="96" placeholder="Defaults to filename"></label>
+        <label>Type
+          <select name="kind">
+            <option value="faq_csv">FAQ CSV</option>
+            <option value="document_markdown">Markdown policy</option>
+          </select>
+        </label>
+        <label>Language
+          <select name="language"><option value="en">English</option><option value="ru">Russian</option></select>
+        </label>
+        <label>Visibility
+          <select name="visibility"><option value="public">Public</option><option value="guest">Guest</option><option value="staff">Staff</option></select>
+        </label>
+        <button type="submit">Preview</button>
+      </form>
+      <p id="knowledge-preview" aria-live="polite"></p>
+      <form id="knowledge-action" method="post" data-csrf="{{ session.csrf_token }}">
+        <label>Version ID <input name="id" required maxlength="64"></label>
+        <label>Action
+          <select name="operation"><option value="publish">Publish</option><option value="withdraw">Withdraw</option></select>
+        </label>
+        <button type="submit">Apply</button>
+      </form>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
+

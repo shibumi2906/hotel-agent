@@ -1,0 +1,29 @@
+{
+  "profile": "DEMO",
+  "version": "demo-sla-v1",
+  "unit": "minutes",
+  "clock": "UTC",
+  "anchor": "cycle_started_at",
+  "thresholds": {
+    "normal": {"assign": 30, "start": 120, "resolve": 240},
+    "high": {"assign": 15, "start": 45, "resolve": 120},
+    "urgent": {"assign": 5, "start": 15, "resolve": 60}
+  },
+  "clock_cases": [
+    {
+      "priority": "normal",
+      "cycle_started_at": "2026-12-02T23:55:00Z",
+      "deadlines": {"assign": "2026-12-03T00:25:00Z", "start": "2026-12-03T01:55:00Z", "resolve": "2026-12-03T03:55:00Z"}
+    },
+    {
+      "priority": "high",
+      "cycle_started_at": "2026-12-02T23:55:00Z",
+      "deadlines": {"assign": "2026-12-03T00:10:00Z", "start": "2026-12-03T00:40:00Z", "resolve": "2026-12-03T01:55:00Z"}
+    },
+    {
+      "priority": "urgent",
+      "cycle_started_at": "2026-12-02T23:55:00Z",
+      "deadlines": {"assign": "2026-12-03T00:00:00Z", "start": "2026-12-03T00:10:00Z", "resolve": "2026-12-03T00:55:00Z"}
+    }
+  ]
+}

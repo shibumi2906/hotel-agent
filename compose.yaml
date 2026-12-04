@@ -1,0 +1,106 @@
+name: stayops
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: stayops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stayops-local-demo}
+      POSTGRES_DB: stayops
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, stayops, -d, stayops]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  init:
+    build: .
+    environment:
+      STAYOPS_DATABASE_URL: postgresql+psycopg://stayops:${POSTGRES_PASSWORD:-stayops-local-demo}@db/stayops
+      STAYOPS_DEMO_PASSWORD: ${STAYOPS_DEMO_PASSWORD:-synthetic-example-only}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: [sh, -ec, 'alembic upgrade head && python -m stayops.seed']
+  pms:
+    build: .
+    environment:
+      STAYOPS_PMS_TOKEN: ${STAYOPS_PMS_TOKEN:-stayops-demo-internal}
+      STAYOPS_PMS_UNAVAILABLE: ${STAYOPS_PMS_UNAVAILABLE:-false}
+      STAYOPS_PMS_EXTENSION_DB: /var/lib/stayops-pms/extensions.sqlite
+      STAYOPS_PMS_DROP_EXTENSION_RESPONSE: ${STAYOPS_PMS_DROP_EXTENSION_RESPONSE:-false}
+    volumes:
+      - pms-data:/var/lib/stayops-pms
+    command: [uvicorn, stayops.pms:application, --factory, --host, 0.0.0.0, --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/live', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  external-requests:
+    build: .
+    environment:
+      STAYOPS_EXTERNAL_SIMULATOR_DB: /var/lib/stayops-external/tickets.sqlite
+      STAYOPS_EXTERNAL_TOKEN: ${STAYOPS_EXTERNAL_TOKEN:-stayops-demo-ticket-service}
+      STAYOPS_EXTERNAL_OPERATOR_TOKEN: ${STAYOPS_EXTERNAL_OPERATOR_TOKEN:-stayops-demo-ticket-operator}
+      STAYOPS_EXTERNAL_DROP_CREATE_RESPONSE: ${STAYOPS_EXTERNAL_DROP_CREATE_RESPONSE:-false}
+    volumes:
+      - external-requests-data:/var/lib/stayops-external
+    ports:
+      - '127.0.0.1:${STAYOPS_EXTERNAL_PORT:-18086}:8000'
+    command: [uvicorn, stayops.external_request_simulator:application, --factory, --host, 0.0.0.0, --no-access-log]
+  external-sync:
+    build: .
+    environment:
+      STAYOPS_DATABASE_URL: postgresql+psycopg://stayops:${POSTGRES_PASSWORD:-stayops-local-demo}@db/stayops
+      STAYOPS_EXTERNAL_URL: http://external-requests:8000
+      STAYOPS_EXTERNAL_TOKEN: ${STAYOPS_EXTERNAL_TOKEN:-stayops-demo-ticket-service}
+      STAYOPS_EXTERNAL_POLL_SECONDS: ${STAYOPS_EXTERNAL_POLL_SECONDS:-5}
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: [python, -m, stayops.external_request_worker]
+    restart: unless-stopped
+  web:
+    build: .
+    environment:
+      STAYOPS_DATABASE_URL: postgresql+psycopg://stayops:${POSTGRES_PASSWORD:-stayops-local-demo}@db/stayops
+      STAYOPS_PMS_URL: http://pms:8000
+      STAYOPS_PMS_TOKEN: ${STAYOPS_PMS_TOKEN:-stayops-demo-internal}
+      STAYOPS_EXTERNAL_HOTELS: ${STAYOPS_EXTERNAL_HOTELS:-}
+      STAYOPS_EXTERNAL_URL: http://external-requests:8000
+      STAYOPS_EXTERNAL_TOKEN: ${STAYOPS_EXTERNAL_TOKEN:-stayops-demo-ticket-service}
+      STAYOPS_LLM_MODE: ${STAYOPS_LLM_MODE:-scripted}
+      STAYOPS_OPENAI_MODEL: ${STAYOPS_OPENAI_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      STAYOPS_OPENAI_DAILY_TOKEN_LIMIT: ${STAYOPS_OPENAI_DAILY_TOKEN_LIMIT:-150000}
+      STAYOPS_OPENAI_BUDGET_TIMEZONE: ${STAYOPS_OPENAI_BUDGET_TIMEZONE:-Asia/Jerusalem}
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      pms:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${STAYOPS_PORT:-8080}:8000'
+    command: [uvicorn, stayops.web:application, --factory, --host, 0.0.0.0, --no-access-log]
+  notifications:
+    build: .
+    environment:
+      STAYOPS_DATABASE_URL: postgresql+psycopg://stayops:${POSTGRES_PASSWORD:-stayops-local-demo}@db/stayops
+      STAYOPS_NOTIFICATION_POLL_SECONDS: ${STAYOPS_NOTIFICATION_POLL_SECONDS:-15}
+      STAYOPS_NOTIFICATION_CHANNEL_UNAVAILABLE: ${STAYOPS_NOTIFICATION_CHANNEL_UNAVAILABLE:-false}
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: [python, -m, stayops.notification_worker]
+    restart: unless-stopped
+volumes:
+  db-data:
+  pms-data:
+  external-requests-data:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${STAYOPS_DOCKER_SUBNET:-}
+

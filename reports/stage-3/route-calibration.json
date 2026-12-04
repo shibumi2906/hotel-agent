@@ -1,0 +1,108 @@
+{
+  "mode": "scripted",
+  "model": "scripted-v1",
+  "prompt_version": "stage3-v1",
+  "route_policy": "bilingual-corroboration-v1",
+  "configured_threshold": 1,
+  "signal": "independent bilingual route corroboration after fixed rules",
+  "fallback": "clarify; offer human handoff on repeated missing evidence",
+  "training": [
+    {
+      "threshold": 0,
+      "languages": {
+        "en": {
+          "total": 6,
+          "accepted": 6,
+          "correct_accepted": 4,
+          "correct": 4,
+          "missed_handoffs": 0,
+          "extra_handoffs": 0
+        },
+        "ru": {
+          "total": 6,
+          "accepted": 6,
+          "correct_accepted": 4,
+          "correct": 4,
+          "missed_handoffs": 0,
+          "extra_handoffs": 0
+        }
+      },
+      "accepted_accuracy": 0.6666666666666666,
+      "automatic_coverage": 1.0,
+      "overall_accuracy": 0.6666666666666666
+    },
+    {
+      "threshold": 1,
+      "languages": {
+        "en": {
+          "total": 6,
+          "accepted": 4,
+          "correct_accepted": 4,
+          "correct": 6,
+          "missed_handoffs": 0,
+          "extra_handoffs": 0
+        },
+        "ru": {
+          "total": 6,
+          "accepted": 4,
+          "correct_accepted": 4,
+          "correct": 6,
+          "missed_handoffs": 0,
+          "extra_handoffs": 0
+        }
+      },
+      "accepted_accuracy": 1.0,
+      "automatic_coverage": 0.6666666666666666,
+      "overall_accuracy": 1.0
+    }
+  ],
+  "selected_threshold": 1,
+  "held_out_fixed_rules_only": {
+    "threshold": null,
+    "languages": {
+      "en": {
+        "total": 8,
+        "accepted": 3,
+        "correct_accepted": 3,
+        "correct": 5,
+        "missed_handoffs": 0,
+        "extra_handoffs": 0
+      },
+      "ru": {
+        "total": 8,
+        "accepted": 3,
+        "correct_accepted": 3,
+        "correct": 5,
+        "missed_handoffs": 0,
+        "extra_handoffs": 0
+      }
+    },
+    "accepted_accuracy": 1.0,
+    "automatic_coverage": 0.375,
+    "overall_accuracy": 0.625
+  },
+  "held_out": {
+    "threshold": 1,
+    "languages": {
+      "en": {
+        "total": 8,
+        "accepted": 6,
+        "correct_accepted": 6,
+        "correct": 8,
+        "missed_handoffs": 0,
+        "extra_handoffs": 0
+      },
+      "ru": {
+        "total": 8,
+        "accepted": 6,
+        "correct_accepted": 6,
+        "correct": 8,
+        "missed_handoffs": 0,
+        "extra_handoffs": 0
+      }
+    },
+    "accepted_accuracy": 1.0,
+    "automatic_coverage": 0.75,
+    "overall_accuracy": 1.0
+  }
+}

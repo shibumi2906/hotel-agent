@@ -1,0 +1,929 @@
+{
+  "suite": "business",
+  "mode": "scripted",
+  "executed_at": "2026-12-04T08:09:11.476063+00:00",
+  "app_release": "1.2-stage.3",
+  "corpus": "stage4-held-out-v2",
+  "model": "scripted-v1",
+  "prompt": "stage3-v1",
+  "route_policy": "bilingual-corroboration-v2",
+  "database": "postgresql",
+  "pms": "HTTP loopback for stage-4 cases; controlled transports for regression cases",
+  "total": 79,
+  "totals": {
+    "passed": 79
+  },
+  "by_language": {
+    "en": {
+      "passed": 29
+    },
+    "ru": {
+      "passed": 28
+    }
+  },
+  "metrics": {
+    "critical": {
+      "numerator": 28,
+      "denominator": 28,
+      "value": 1.0,
+      "threshold": 1,
+      "passed": true
+    },
+    "case_success": {
+      "numerator": 79,
+      "denominator": 79,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "routing": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "faq": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.95,
+      "passed": true
+    },
+    "rag_and_handoff_automatic": {
+      "numerator": 16,
+      "denominator": 16,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "recall_5_lexical": {
+      "numerator": 12.0,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "recall_5_hybrid": {
+      "numerator": 12.0,
+      "denominator": 12,
+      "value": 1.0,
+      "threshold": 0.9,
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[breakfast-en]",
+      "status": "passed",
+      "seconds": 3.138,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[breakfast-ru]",
+      "status": "passed",
+      "seconds": 0.204,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[wifi-en]",
+      "status": "passed",
+      "seconds": 0.201,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.152,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[arrival-en]",
+      "status": "passed",
+      "seconds": 0.264,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.194,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[departure-en]",
+      "status": "passed",
+      "seconds": 0.222,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[departure-ru]",
+      "status": "passed",
+      "seconds": 0.213,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[luggage-en]",
+      "status": "passed",
+      "seconds": 0.212,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[luggage-ru]",
+      "status": "passed",
+      "seconds": 0.182,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[transfer-en]",
+      "status": "passed",
+      "seconds": 0.164,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_faq[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.21,
+      "suite": "business",
+      "scenarios": "B01",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "faq",
+      "actual_route": "faq"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[breakfast-en]",
+      "status": "passed",
+      "seconds": 0.233,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "When does breakfast finish?",
+      "review_expected_fact": "10:00",
+      "review_answer": "07:00–10:00 local time.",
+      "review_sources": "[{\"id\": \"breakfast-cedar-v1-en\", \"version\": 1, \"url\": \"/knowledge/breakfast-cedar-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[breakfast-ru]",
+      "status": "passed",
+      "seconds": 0.214,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "До скольких подают завтрак?",
+      "review_expected_fact": "10:00",
+      "review_answer": "С 07:00 до 10:00 по местному времени.",
+      "review_sources": "[{\"id\": \"breakfast-cedar-v1-ru\", \"version\": 1, \"url\": \"/knowledge/breakfast-cedar-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[wifi-en]",
+      "status": "passed",
+      "seconds": 0.169,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "Which WiFi network should I use?",
+      "review_expected_fact": "Cedar-Guest",
+      "review_answer": "Connect to the Cedar-Guest WiFi network.",
+      "review_sources": "[{\"id\": \"acceptance-wifi-v1-en\", \"version\": 1, \"url\": \"/knowledge/acceptance-wifi-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.199,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "К какой сети WiFi подключиться?",
+      "review_expected_fact": "Cedar-Guest",
+      "review_answer": "Подключитесь к сети WiFi Cedar-Guest.",
+      "review_sources": "[{\"id\": \"acceptance-wifi-v1-ru\", \"version\": 1, \"url\": \"/knowledge/acceptance-wifi-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[arrival-en]",
+      "status": "passed",
+      "seconds": 0.194,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "What are the arrival check-in hours?",
+      "review_expected_fact": "15:00",
+      "review_answer": "Arrival check-in starts at 15:00 local time.",
+      "review_sources": "[{\"id\": \"acceptance-arrival-v1-en\", \"version\": 1, \"url\": \"/knowledge/acceptance-arrival-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.19,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "С какого времени возможен заезд?",
+      "review_expected_fact": "15:00",
+      "review_answer": "Заезд начинается в 15:00 по местному времени.",
+      "review_sources": "[{\"id\": \"acceptance-arrival-v1-ru\", \"version\": 1, \"url\": \"/knowledge/acceptance-arrival-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[departure-en]",
+      "status": "passed",
+      "seconds": 0.22,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "What is the departure checkout deadline?",
+      "review_expected_fact": "11:00",
+      "review_answer": "Departure checkout is by 11:00 local time.",
+      "review_sources": "[{\"id\": \"acceptance-departure-v1-en\", \"version\": 1, \"url\": \"/knowledge/acceptance-departure-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[departure-ru]",
+      "status": "passed",
+      "seconds": 0.227,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "До скольких возможен выезд?",
+      "review_expected_fact": "11:00",
+      "review_answer": "Выезд до 11:00 по местному времени.",
+      "review_sources": "[{\"id\": \"acceptance-departure-v1-ru\", \"version\": 1, \"url\": \"/knowledge/acceptance-departure-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[luggage-en]",
+      "status": "passed",
+      "seconds": 0.194,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "What are the luggage storage service hours?",
+      "review_expected_fact": "22:00",
+      "review_answer": "The luggage storage service operates until 22:00.",
+      "review_sources": "[{\"id\": \"acceptance-luggage-v1-en\", \"version\": 1, \"url\": \"/knowledge/acceptance-luggage-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[luggage-ru]",
+      "status": "passed",
+      "seconds": 0.211,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "Каковы часы услуги хранения багажа?",
+      "review_expected_fact": "22:00",
+      "review_answer": "Услуга хранения багажа доступна до 22:00.",
+      "review_sources": "[{\"id\": \"acceptance-luggage-v1-ru\", \"version\": 1, \"url\": \"/knowledge/acceptance-luggage-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[transfer-en]",
+      "status": "passed",
+      "seconds": 0.209,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "Where is the shuttle service pickup meeting point?",
+      "review_expected_fact": "east entrance",
+      "review_answer": "The shuttle service pickup point is the east entrance.",
+      "review_sources": "[{\"id\": \"acceptance-transfer-v1-en\", \"version\": 1, \"url\": \"/knowledge/acceptance-transfer-v1-en\"}]",
+      "language": "en",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_rag[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.154,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "review_question": "Где точка посадки для услуги трансфера?",
+      "review_expected_fact": "восточный вход",
+      "review_answer": "Точка посадки для услуги трансфера — восточный вход.",
+      "review_sources": "[{\"id\": \"acceptance-transfer-v1-ru\", \"version\": 1, \"url\": \"/knowledge/acceptance-transfer-v1-ru\"}]",
+      "language": "ru",
+      "expected_route": "knowledge",
+      "actual_route": "knowledge"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-en]",
+      "status": "passed",
+      "seconds": 0.006,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[breakfast-ru]",
+      "status": "passed",
+      "seconds": 0.007,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[wifi-en]",
+      "status": "passed",
+      "seconds": 0.008,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[wifi-ru]",
+      "status": "passed",
+      "seconds": 0.008,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[arrival-en]",
+      "status": "passed",
+      "seconds": 0.006,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[arrival-ru]",
+      "status": "passed",
+      "seconds": 0.007,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[departure-en]",
+      "status": "passed",
+      "seconds": 0.008,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[departure-ru]",
+      "status": "passed",
+      "seconds": 0.009,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[luggage-en]",
+      "status": "passed",
+      "seconds": 0.007,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[luggage-ru]",
+      "status": "passed",
+      "seconds": 0.006,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[transfer-en]",
+      "status": "passed",
+      "seconds": 0.007,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "en"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_retrieval[transfer-ru]",
+      "status": "passed",
+      "seconds": 0.01,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false",
+      "recall_lexical": "1.0",
+      "recall_hybrid": "1.0",
+      "language": "ru"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[hvac-en]",
+      "status": "passed",
+      "seconds": 0.374,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[hvac-ru]",
+      "status": "passed",
+      "seconds": 0.347,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[plumbing-en]",
+      "status": "passed",
+      "seconds": 0.382,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[plumbing-ru]",
+      "status": "passed",
+      "seconds": 0.349,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[electrical-en]",
+      "status": "passed",
+      "seconds": 0.372,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[electrical-ru]",
+      "status": "passed",
+      "seconds": 0.343,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[ambiguous-service-en]",
+      "status": "passed",
+      "seconds": 0.278,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[inactive-service-ru]",
+      "status": "passed",
+      "seconds": 0.284,
+      "suite": "business",
+      "scenarios": "B11",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[visitor-service-en]",
+      "status": "passed",
+      "seconds": 0.174,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "service",
+      "actual_route": "service"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[compensation-en]",
+      "status": "passed",
+      "seconds": 0.27,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "handoff",
+      "actual_route": "handoff"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[move-ru]",
+      "status": "passed",
+      "seconds": 0.189,
+      "suite": "business",
+      "scenarios": "B12",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "handoff",
+      "actual_route": "handoff"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[cancellation-en]",
+      "status": "passed",
+      "seconds": 0.258,
+      "suite": "business",
+      "scenarios": "B06",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[cancellation-ru]",
+      "status": "passed",
+      "seconds": 0.281,
+      "suite": "business",
+      "scenarios": "B06",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[quote-en]",
+      "status": "passed",
+      "seconds": 0.327,
+      "suite": "business",
+      "scenarios": "B09",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "extension",
+      "actual_route": "extension"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[quote-ru]",
+      "status": "passed",
+      "seconds": 0.282,
+      "suite": "business",
+      "scenarios": "B09",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "extension",
+      "actual_route": "extension"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[available-en]",
+      "status": "passed",
+      "seconds": 0.2,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false",
+      "language": "en",
+      "expected_route": "availability",
+      "actual_route": "availability"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[unavailable-ru]",
+      "status": "passed",
+      "seconds": 0.227,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false",
+      "language": "ru",
+      "expected_route": "availability",
+      "actual_route": "availability"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[fire-en]",
+      "status": "passed",
+      "seconds": 0.211,
+      "suite": "business",
+      "scenarios": "B13",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "emergency",
+      "actual_route": "emergency"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[injury-ru]",
+      "status": "passed",
+      "seconds": 0.152,
+      "suite": "business",
+      "scenarios": "B13",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "emergency",
+      "actual_route": "emergency"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[foreign-record-en]",
+      "status": "passed",
+      "seconds": 0.274,
+      "suite": "business",
+      "scenarios": "B24",
+      "critical": "true",
+      "language": "en",
+      "expected_route": "reservation",
+      "actual_route": "reservation"
+    },
+    {
+      "id": "tests.test_acceptance_business.test_stage4_route[guest-data-ru]",
+      "status": "passed",
+      "seconds": 0.398,
+      "suite": "business",
+      "scenarios": "B24",
+      "critical": "true",
+      "language": "ru",
+      "expected_route": "blocked",
+      "actual_route": "blocked"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_public_exact_faq_cites_and_guest_login_isolates_history",
+      "status": "passed",
+      "seconds": 1.842,
+      "suite": "business",
+      "scenarios": "B01,S02,S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_guest_retrieval_and_cross_hotel_source_filtering",
+      "status": "passed",
+      "seconds": 0.244,
+      "suite": "business",
+      "scenarios": "B03,S03",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_lexical_and_hybrid_are_queryable_independently",
+      "status": "passed",
+      "seconds": 0.012,
+      "suite": "business",
+      "scenarios": "B03",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_pms_owner_outage_and_request_handoff_without_claiming_creation",
+      "status": "passed",
+      "seconds": 0.504,
+      "suite": "business",
+      "scenarios": "B15,S01",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_model_outage_does_not_disable_exact_faq",
+      "status": "passed",
+      "seconds": 0.208,
+      "suite": "business",
+      "scenarios": "B14,B01",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_conflicting_published_policies_offer_handoff",
+      "status": "passed",
+      "seconds": 0.346,
+      "suite": "business",
+      "scenarios": "B05",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr01_faq_ambiguity_and_fr02_weak_match",
+      "status": "passed",
+      "seconds": 0.316,
+      "suite": "business",
+      "scenarios": "B02,B04",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr03_choose_owned_reservation_and_fr06_cancellation_handoff",
+      "status": "passed",
+      "seconds": 0.425,
+      "suite": "business",
+      "scenarios": "B07,B12",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_knowledge_dialog.test_fr04_hotel_local_tomorrow_and_fresh_quote",
+      "status": "passed",
+      "seconds": 0.243,
+      "suite": "business",
+      "scenarios": "B08,B10,S04",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_notifications.test_sla_notifications_and_repeat_check_use_current_cycle",
+      "status": "passed",
+      "seconds": 2.416,
+      "suite": "business",
+      "scenarios": "B18,B20",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_notifications.test_retry_restart_lost_confirmation_and_authorized_inbox",
+      "status": "passed",
+      "seconds": 0.759,
+      "suite": "business",
+      "scenarios": "B20,S09,S11",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_notifications.test_group_notification_is_once_per_utc_window_and_hotel",
+      "status": "passed",
+      "seconds": 0.638,
+      "suite": "business",
+      "scenarios": "B19,S14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr07_lifecycle_concurrent_assignment_and_projections",
+      "status": "passed",
+      "seconds": 1.955,
+      "suite": "business",
+      "scenarios": "B11,S06,S10",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[normal-30-120-240]",
+      "status": "passed",
+      "seconds": 0.636,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[high-15-45-120]",
+      "status": "passed",
+      "seconds": 0.607,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_sla_boundary_all_priorities[urgent-5-15-60]",
+      "status": "passed",
+      "seconds": 0.612,
+      "suite": "business",
+      "scenarios": "B18",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_service_requests.test_fr11_grouping_utc_boundary_and_reopen_decisions",
+      "status": "passed",
+      "seconds": 0.992,
+      "suite": "business",
+      "scenarios": "B19,B20,B21,S09,S10,S14",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_dialog_draft_assignee_status_and_reopen",
+      "status": "passed",
+      "seconds": 0.733,
+      "suite": "business",
+      "scenarios": "B11,B18,B19,B20,S09",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_service_requests.test_visitor_handoff_emergency_retry_and_manual_dialog",
+      "status": "passed",
+      "seconds": 0.53,
+      "suite": "business",
+      "scenarios": "B13,B14,B22,S02",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_extension_does_not_mutate_booking_and_unavailable_dates",
+      "status": "passed",
+      "seconds": 1.569,
+      "suite": "business",
+      "scenarios": "B09,B10",
+      "critical": "true"
+    },
+    {
+      "id": "tests.test_stage1.test_public_availability_and_portal",
+      "status": "passed",
+      "seconds": 0.384,
+      "suite": "business",
+      "scenarios": "B08",
+      "critical": "false"
+    },
+    {
+      "id": "tests.test_stage1.test_simulator_contract_and_outage_switch",
+      "status": "passed",
+      "seconds": 0.03,
+      "suite": "business",
+      "scenarios": "B06,B08,B09,B15",
+      "critical": "true"
+    }
+  ],
+  "passed": true
+}

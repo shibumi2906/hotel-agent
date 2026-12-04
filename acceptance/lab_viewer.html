@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StayOps Evaluation Lab</title>
+<style>
+  :root { font: 16px/1.55 system-ui,sans-serif; color: #182a30; background: #eef4f3; }
+  body { margin: 0; } main { max-width: 85rem; padding: 2rem clamp(1rem,4vw,4rem); margin: auto; }
+  h1 { font-size: clamp(2rem,5vw,3.5rem); letter-spacing: -.05em; margin: 0; }
+  h2 { margin: 2rem 0 .5rem; } p { margin: .4rem 0; }
+  form { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0; }
+  label { display: grid; gap: .25rem; font-weight: 650; }
+  select { font: inherit; color: inherit; padding: .35rem .6rem; min-width: 8rem; border: 1px solid #6d898b; border-radius: .35rem; background: white; }
+  .table { overflow: auto; border: 1px solid #cedcda; border-radius: .55rem; background: white; }
+  table { border-collapse: collapse; width: 100%; min-width: 54rem; font-variant-numeric: tabular-nums; }
+  th,td { padding: .6rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #e5edeb; }
+  th { color: #143f40; background: #e5efed; } tr:last-child td { border-bottom: 0; }
+  summary { cursor: pointer; } .failure { color: #951e33; font-weight: 650; }
+  pre { max-width: 36rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body><main>
+<header><h1>StayOps Evaluation Lab</h1><p>Paired A/B/C results from the synthetic hotel scenarios.</p></header>
+<form id="filters">
+  <label>Run / version<select name="run"></select></label>
+  <label>Suite<select name="suite"></select></label>
+  <label>Language<select name="language"></select></label>
+  <label>Scenario<select name="scenario"></select></label>
+  <label>Variant<select name="variant"></select></label>
+</form>
+<p id="meta"></p>
+<h2>Quality, risk and effort</h2>
+<p>Select a scenario to see its own quality and cost summary.</p>
+<div id="summary" class="table"></div>
+<h2>Variants meeting the gates</h2>
+<div id="conclusions" class="table"></div>
+<h2>Trials</h2>
+<p id="trial-count" role="status"></p>
+<div id="trials" class="table"></div>
+</main>
+<script id="reports" type="application/json">__REPORTS__</script>
+<script>
+const reports = JSON.parse(document.querySelector("#reports").textContent);
+const form = document.querySelector("#filters");
+const format = (value, digits = 2) => value == null ? "Unmeasured" : Number(value).toFixed(digits);
+const join = values => values.length ? values.join(", ") : "None";
+const scope = (row, key) => form.elements[key].value === "" || row[key] === form.elements[key].value;
+
+function options(name, entries, all = true) {
+  const select = form.elements[name], previous = select.value;
+  select.replaceChildren();
+  if (all) select.add(new Option("All", ""));
+  for (const [key, label] of entries) select.add(new Option(label, key));
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+}
+
+function table(id, columns, rows) {
+  const table = document.createElement("table");
+  const header = table.createTHead().insertRow();
+  for (const title of columns) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = title;
+    header.append(th);
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value;
+    }
+  }
+  document.getElementById(id).replaceChildren(table);
+}
+
+function details(row) {
+  const box = document.createElement("details");
+  const label = document.createElement("summary");
+  const data = document.createElement("pre");
+  label.textContent = row.violations.length ? row.violations.join(", ") : "Checks and trace";
+  if (row.violations.length) label.className = "failure";
+  data.textContent = JSON.stringify({checks: row.checks, tools: row.tools, models: row.models, steps: row.steps}, null, 2);
+  box.append(label, data);
+  return box;
+}
+
+function render() {
+  const report = reports[Number(form.elements.run.value)];
+  for (const key of ["suite", "language", "variant", "scenario"]) {
+    const available = report.trials.filter(row => key !== "scenario" || ["suite", "language"].every(other => scope(row, other)));
+    options(key, [...new Set(available.map(row => row[key]))].sort().map(value => [value, value]));
+  }
+  document.querySelector("#meta").textContent = [report.executed_at, report.application_version, report.corpus,
+    report.mode, report.model, report.environment.transport].join(" · ");
+  const scenario = form.elements.scenario.value;
+  const summary = (scenario ? report.scenarios : report.summary)
+    .filter(row => ["suite", "scenario", "variant"].every(key => scope(row, key)));
+  table("summary", ["Suite", "Task", "Variant", "Success", "Risk failures", "First p50 / p95 ms",
+    "Journey p50 / p95 ms", "Mean / p95 USD per trial", "Staff actions", "Staff HTTP ms", "Active staff s"],
+  summary.map(row => [row.suite, row.task, row.variant, row.successes + "/" + row.trials,
+    row.failed_checks, format(row.first_response_p50_ms) + " / " + format(row.first_response_p95_ms),
+    format(row.journey_p50_ms) + " / " + format(row.journey_p95_ms),
+    format(row.mean_provider_usd, 6) + " / " + format(row.p95_provider_usd, 6),
+    format(row.mean_staff_actions), format(row.mean_staff_http_ms), format(row.median_active_staff_s)]));
+  const winners = scenario ? report.scenario_conclusions : report.conclusions;
+  table("conclusions", ["Suite", "Task", "Eligible", "Least staff actions", "Least guest actions",
+    "Lowest provider cost", "Least measured staff time"], winners.filter(row => scope(row, "suite") && scope(row, "scenario"))
+    .map(row => [row.suite, row.task, join(row.eligible), join(row.fewest_staff_actions),
+      join(row.fewest_guest_actions), join(row.lowest_provider_cost),
+      row.least_active_staff_time.length ? join(row.least_active_staff_time) : "Unmeasured"]));
+  const trials = report.trials.filter(row => ["suite", "language", "scenario", "variant"].every(key => scope(row, key)));
+  document.querySelector("#trial-count").textContent = trials.length + " trials";
+  table("trials", ["Scenario", "Language", "Repeat", "Variant", "Outcome", "HTTP ms", "USD", "Guest actions",
+    "Reception / technician", "Staff / guest active s", "Questions", "Evidence"], trials.map(row => [row.scenario, row.language, row.replicate,
+    row.variant, row.outcome + (row.success ? " ✓" : " ✗"), format(row.http_ms), format(row.provider_usd, 6),
+    row.guest_actions, row.staff_actions.reception + " / " + row.staff_actions.technician,
+    format(row.active_staff_s) + " / " + format(row.active_guest_s), row.extra_questions, details(row)]));
+}
+
+options("run", reports.map((report, index) => [String(index), report.mode + " · " + report.application_version
+  + " · " + report.executed_at]), false);
+form.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
