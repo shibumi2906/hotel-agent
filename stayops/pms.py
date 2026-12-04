@@ -39,7 +39,7 @@ def create_pms(data, token: str, unavailable=False, *, database=":memory:", cloc
         finally:
             ledger.conn.close()
 
-    app = create_api("StayOps PMS Simulator", lifespan)
+    app = create_api("Hotel Agent PMS Simulator", lifespan)
     clock = clock or (lambda: datetime.now(UTC))
     hotels = {hotel["id"]: hotel for hotel in data["hotels"]}
     plans = {(row["hotel_id"], row["id"]): row for row in data["rate_plans"]}

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "StayOps External Ticket Simulator",
+    "title": "Hotel Agent External Ticket Simulator",
     "version": "1.2-stage.3"
   },
   "paths": {

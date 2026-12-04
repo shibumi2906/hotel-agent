@@ -39,7 +39,7 @@ ASSETS = Path(__file__).parent
 def create_web(engine, pms: PmsClient, secure_cookies=False, lifespan=None, gateway=None, request_clock=None,
                *, external_client=None, external_hotels=(), extension_clock=None):
     accounts = Accounts(engine)
-    app = create_api("StayOps Core", lifespan)
+    app = create_api("Hotel Agent", lifespan)
     templates = Jinja2Templates(directory=ASSETS / "templates")
     app.mount("/static", StaticFiles(directory=ASSETS / "static"), name="static")
 

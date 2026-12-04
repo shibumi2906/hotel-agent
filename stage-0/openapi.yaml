@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: StayOps AI MVP and PMS simulator
+  title: Hotel Agent MVP and PMS simulator
   version: 1.2-stage.0
   description: Public application API and separate internal PMS simulator. All examples are synthetic.
 servers:

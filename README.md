@@ -1,20 +1,20 @@
-# StayOps AI
+# Hotel Agent
 
 **A bilingual hotel operations assistant with human approval for sensitive changes.**
 
-Guests can ask questions in English or Russian, view their own bookings, and report room issues. Reception and technicians work from the same request history. For stay extensions, the guest confirms the exact offer, reception approves it, and StayOps checks the terms again before updating the booking.
+Guests can ask questions in English or Russian, view their own bookings, and report room issues. Reception and technicians work from the same request history. For stay extensions, the guest confirms the exact offer, reception approves it, and Hotel Agent checks the terms again before updating the booking.
 
 [Watch the 17-second demo](reports/release/demo.webm) · [See the evaluation](#evaluation) · [Run locally](#quick-start) · [Руководство на русском](docs/runbook-ru.md)
 
-[![StayOps guest assistant showing answers with source citations and a repair request ready for guest confirmation](docs/demo-workflow.jpg)](reports/release/demo.webm)
+[![Hotel Agent guest assistant showing answers with source citations and a repair request ready for guest confirmation](docs/demo-workflow.jpg)](reports/release/demo.webm)
 
-*The demo follows an air-conditioning request from guest confirmation to technician resolution and closure. English narration with Russian subtitles.*
+*The demo follows an air-conditioning request from guest confirmation to technician resolution and closure. English narration with Russian subtitles. Recorded before the rename.*
 
 ## What it demonstrates
 
 - **Answers with sources.** Exact FAQs are served directly. Other knowledge answers cite published material, and the guest can hand the conversation to reception.
 - **A complete service workflow.** Guests review a versioned draft before submitting it. Staff assign and resolve requests, track SLA deadlines, and receive notifications.
-- **Recovery after an uncertain write.** The external ticket simulator provides assignments and status updates. If a provider saves a ticket or booking change but the reply is lost, StayOps reconciles by operation key and prevents duplicate records.
+- **Recovery after an uncertain write.** The external ticket simulator provides assignments and status updates. If a provider saves a ticket or booking change but the reply is lost, Hotel Agent reconciles by operation key and prevents duplicate records.
 - **Bounded AI tools.** The experimental planner can look up an owned stay and prepare a quote or a service draft. The application enforces ownership, confirmation, and staff approval where required.
 
 ## Evaluation
@@ -33,7 +33,7 @@ These are synthetic, scenario-based results. Staff time and real-world hotel imp
 
 ```mermaid
 flowchart LR
-    Guest["Guest portal"] --> App["StayOps · FastAPI"]
+    Guest["Guest portal"] --> App["Hotel Agent · FastAPI"]
     Staff["Reception and technician"] --> App
     App --> DB[("PostgreSQL")]
     App --> PMS["PMS simulator"]
@@ -49,8 +49,8 @@ Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, and Docker Compose. The web in
 ## Quick start
 
 ```sh
-git clone https://github.com/shibumi2906/stayops-ai.git
-cd stayops-ai
+git clone https://github.com/shibumi2906/hotel-agent.git
+cd hotel-agent
 docker compose up -d --build
 ```
 

@@ -26,7 +26,7 @@ bearer = HTTPBearer(auto_error=False)
 def create_simulator(path, demo, token, operator_token, *, drop_create_response=False, clock=None):
     if not token or not operator_token or token == operator_token:
         raise ValueError("Set distinct simulator service and operator tokens")
-    app = create_api("StayOps External Ticket Simulator")
+    app = create_api("Hotel Agent External Ticket Simulator")
     hotels = {hotel["id"] for hotel in demo["hotels"]}
     roles = {(row["hotel_id"], row["id"]): row["role"] for row in demo["actors"]}
     clock = clock or (lambda: datetime.now(UTC))

@@ -1,4 +1,4 @@
-# Сдача StayOps AI
+# Сдача Hotel Agent
 
 Финальная приёмка реализации этапов 0–8 по [спецификации](../../SPEC.md). Стенд запускается на синтетических данных двух гостиниц. [Инструкции и демороли](../../docs/runbook-ru.md)
 
@@ -16,7 +16,7 @@
 ## Контракты и воспроизведение
 
 - [Модель данных и границы хранения](../../docs/data-model.md)
-- [OpenAPI StayOps](../../docs/openapi/stayops.json), [PMS](../../docs/openapi/pms.json), [симулятора внешних заявок](../../docs/openapi/external-requests.json)
+- [OpenAPI Hotel Agent](../../docs/openapi/stayops.json), [PMS](../../docs/openapi/pms.json), [симулятора внешних заявок](../../docs/openapi/external-requests.json)
 - [Синтетические данные и исходные контракты](../../stage-0/README.md), [миграции](../../migrations/versions/), [CI](../../.github/workflows/acceptance.yml)
 - [Команды запуска и испытаний](../../docs/runbook-ru.md#воспроизведение-приёмки-mvp)
 
